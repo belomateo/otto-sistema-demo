@@ -192,6 +192,7 @@ tr.f:hover td{background:var(--claro)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .hamb{display:none;border:1px solid var(--borde);background:#fff;border-radius:8px;width:40px;height:40px;place-items:center;color:var(--marino);font-size:18px;flex:none}
 .velo{display:none}
+@media (max-width:1100px){.op{display:none}th,td{padding-left:6px;padding-right:6px}.tabla .prod{font-size:12px}td .sigbtn{white-space:normal}}
 @media (max-width:900px){
  .app{grid-template-columns:1fr}
  aside{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:25;transform:translateX(-100%);transition:transform .2s cubic-bezier(.23,1,.32,1);box-shadow:0 10px 30px rgba(15,23,42,.25)}
@@ -419,10 +420,10 @@ function vReservas(){
  return `<div class="panel"><div class="cab"><h1>${ic('res')}Reservas</h1><div class="der"><button class="btn" data-a="expR">${ic('bajar')}Exportar</button><button class="btn" data-a="toast" data-v="Actualizado">${ic('ref')}</button><button class="btn p" data-a="nueva">${ic('mas')}Nueva reserva</button></div></div>
   <div class="tabs">${tabs.map(([k,t])=>`<button class="tab${tabR===k?' on':''}" data-a="tabR" data-v="${k}">${t}</button>`).join('')}</div>
   <div class="filtros"><input class="buscar" id="qR" placeholder="Buscar por cliente o número…" value="${esc(qR)}"></div>
-  <div class="tabla"><table><tr><th>#</th><th>Fecha</th><th>Productos</th><th>Cant.</th><th>Cliente</th><th>Fechas</th><th>Total</th><th>Origen</th><th>Estado</th><th>Arreglo</th><th>Acciones</th></tr>
-  ${rs.map(r=>{const a=S.arreglos.find(x=>x.nro===r.arreglo),c=r.items.reduce((s,i)=>s+i.ctd,0);return `<tr class="f" data-a="verR" data-n="${r.nro}"><td>#${r.nro}</td><td>${fC(r.cre)}</td>
-   <td class="prod">${r.items.length>1?r.items.length+' productos':esc(prod(r.items[0].pid).n)}</td><td><span class="cant">${c}</span></td><td>${esc(r.cliente)}</td>
-   <td>${fM(r.ini)}<div class="sub">al ${fM(r.fin)} ${deI(r.fin).getFullYear()}<br>(${dias(r.ini,r.fin)+1} días)</div></td><td class="nw">${plata(total(r))}</td><td><span class="tag">📝 Manual</span></td><td>${pillR(r.estado)}</td>
+  <div class="tabla"><table><tr><th>#</th><th class="op">Fecha</th><th>Productos</th><th class="op">Cant.</th><th>Cliente</th><th>Fechas</th><th>Total</th><th class="op">Origen</th><th>Estado</th><th>Arreglo</th><th>Acciones</th></tr>
+  ${rs.map(r=>{const a=S.arreglos.find(x=>x.nro===r.arreglo),c=r.items.reduce((s,i)=>s+i.ctd,0);return `<tr class="f" data-a="verR" data-n="${r.nro}"><td>#${r.nro}</td><td class="op">${fC(r.cre)}</td>
+   <td class="prod">${r.items.length>1?r.items.length+' productos':esc(prod(r.items[0].pid).n)}</td><td class="op"><span class="cant">${c}</span></td><td>${esc(r.cliente)}</td>
+   <td>${fM(r.ini)}<div class="sub">al ${fM(r.fin)} ${deI(r.fin).getFullYear()}<br>(${dias(r.ini,r.fin)+1} días)</div></td><td class="nw">${plata(total(r))}</td><td class="op"><span class="tag">📝 Manual</span></td><td>${pillR(r.estado)}</td>
    <td>${a?pillA(a.estado):'<span class="sub">Sin arreglo</span>'}</td><td><button class="ojo" data-a="verR" data-n="${r.nro}" aria-label="Ver reserva">${ic('ojo')}</button></td></tr>`}).join('')||'<tr><td colspan="11" class="vacio">No hay reservas.</td></tr>'}</table></div>
   <div class="pie-t"><span>Mostrando ${rs.length} de ${S.reservas.length}</span><span>Página 1 de 1</span></div></div>`;
 }
@@ -435,9 +436,9 @@ function vProductos(){
   <div class="cab"><div><b style="font-size:20px;color:var(--marino)">Productos</b><div class="sub">${S.productos.length} productos · ${S.productos.filter(p=>p.activo).length} activos</div></div><div class="der">
    <button class="btn" data-a="expP">${ic('bajar')}Exportar Excel</button><label class="btn" style="cursor:pointer">${ic('subir')}Importar Excel<input type="file" accept=".csv,.txt" id="impP" hidden></label><button class="btn p" data-a="editP" data-v="">${ic('mas')}Nuevo producto</button></div></div>
   <div class="filtros"><input class="buscar" id="qP" placeholder="Buscar productos…" value="${esc(qP)}" style="max-width:380px"></div>
-  <div class="tabla"><table><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Días mín-máx</th><th>Lleva arreglo</th><th>Activo</th><th>Marketplace</th><th>Acciones</th></tr>
-  ${ps.map(p=>`<tr><td><div class="foto">${ic('prod')}</div></td><td class="prod">${esc(p.n)}</td><td class="nw">${plata(p.precio)}</td><td><span class="cant" style="background:var(--marino);color:#fff;border:0">${p.stock}</span></td><td>${p.min} - ${p.max}</td>
-   <td>${p.tipo==='ambo'?'Saco y pantalón':p.tipo==='saco'?'Saco':'<span class="sub">No</span>'}</td><td><input type="checkbox" class="sw" data-sw="activo:${p.id}"${p.activo?' checked':''} aria-label="Activo"></td><td><input type="checkbox" class="sw" data-sw="market:${p.id}"${p.market?' checked':''} aria-label="Marketplace"></td>
+  <div class="tabla"><table><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th><th class="op">Días mín-máx</th><th>Lleva arreglo</th><th>Activo</th><th class="op">Marketplace</th><th>Acciones</th></tr>
+  ${ps.map(p=>`<tr><td><div class="foto">${ic('prod')}</div></td><td class="prod">${esc(p.n)}</td><td class="nw">${plata(p.precio)}</td><td><span class="cant" style="background:var(--marino);color:#fff;border:0">${p.stock}</span></td><td class="op">${p.min} - ${p.max}</td>
+   <td>${p.tipo==='ambo'?'Saco y pantalón':p.tipo==='saco'?'Saco':'<span class="sub">No</span>'}</td><td><input type="checkbox" class="sw" data-sw="activo:${p.id}"${p.activo?' checked':''} aria-label="Activo"></td><td class="op"><input type="checkbox" class="sw" data-sw="market:${p.id}"${p.market?' checked':''} aria-label="Marketplace"></td>
    <td class="nw"><button class="ojo" data-a="editP" data-v="${p.id}" aria-label="Editar">${ic('lapiz')}</button> <button class="ojo rojo" data-a="borrarP" data-v="${p.id}" aria-label="Borrar">${ic('tacho')}</button></td></tr>`).join('')||'<tr><td colspan="9" class="vacio">No hay productos.</td></tr>'}</table></div></div>`}`;
 }
 
@@ -485,10 +486,10 @@ function vPagos(){
 function vContratos(){
  const rs=S.reservas.filter(r=>r.estado!=='canc').sort((a,b)=>b.nro-a.nro);
  return `<div class="panel"><div class="cab"><h1>${ic('doc')}Contratos</h1></div><p class="desc">Cada reserva genera su contrato. El cliente lo firma desde el celular; si no puede, se marca firmado en papel.</p>
-  <div class="tabla"><table><tr><th>#</th><th>Cliente</th><th>Generado</th><th>Firma</th><th>Enviado a</th><th>Acciones</th></tr>
-  ${rs.map(r=>`<tr><td>#${r.nro}</td><td><b>${esc(r.cliente)}</b></td><td>${fC(r.cre)}</td><td>${r.estado==='pend'?'<span class="pill" style="background:#6366F1">Pendiente de firma</span>':'<span class="pill" style="background:#22C55E">Firmado</span>'}</td>
-   <td class="sub">${esc(r.email||r.tel)}</td><td class="nw"><button class="btn s" data-a="verCont" data-n="${r.nro}">${ic('ojo')}Ver</button> <button class="btn s" data-a="toast" data-v="Se descargó el PDF del contrato #${r.nro}">PDF</button>
-   ${r.estado==='pend'?` <button class="btn s" data-a="waCont" data-n="${r.nro}">${ic('wa')}Enviar</button> <button class="btn s" data-a="firmar" data-n="${r.nro}">Firmado en papel</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+  <div class="tabla"><table><tr><th>#</th><th>Cliente</th><th class="op">Generado</th><th>Firma</th><th class="op">Enviado a</th><th>Acciones</th></tr>
+  ${rs.map(r=>`<tr><td>#${r.nro}</td><td><b>${esc(r.cliente)}</b></td><td class="op">${fC(r.cre)}</td><td>${r.estado==='pend'?'<span class="pill" style="background:#6366F1">Pendiente de firma</span>':'<span class="pill" style="background:#22C55E">Firmado</span>'}</td>
+   <td class="sub op">${esc(r.email||r.tel)}</td><td><div class="fila"><button class="btn s" data-a="verCont" data-n="${r.nro}">${ic('ojo')}Ver</button> <button class="btn s" data-a="toast" data-v="Se descargó el PDF del contrato #${r.nro}">PDF</button>
+   ${r.estado==='pend'?` <button class="btn s" data-a="waCont" data-n="${r.nro}">${ic('wa')}Enviar</button> <button class="btn s" data-a="firmar" data-n="${r.nro}">Firmado en papel</button>`:''}</div></td></tr>`).join('')}</table></div></div>`;
 }
 
 function vArreglos(){
@@ -499,23 +500,23 @@ function vArreglos(){
   <div class="sub" style="margin:-6px 0 8px">Carga de hoy del taller (alquiler y venta juntos)</div><div class="cargas">${cargas}</div>
   <div class="filtros"><input class="buscar" id="qA" placeholder="Buscar por cliente, número, reserva o factura…" value="${esc(qA)}" style="max-width:380px">
    <button class="chip${fSas==='todos'?' on':''}" data-a="fSas" data-v="todos">Todos</button>${S.sastres.map(s=>`<button class="chip${fSas===s.id?' on':''}" data-a="fSas" data-v="${s.id}">${esc(s.n)}</button>`).join('')}</div>
-  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>Origen</th><th>Sastre</th><th>Entrega</th><th>Tiempo</th><th></th><th>Acciones</th></tr>
+  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>Origen</th><th>Sastre</th><th>Entrega</th><th class="op">Tiempo</th><th class="op"></th><th>Acciones</th></tr>
   ${EA.map(([k],i)=>{const ys=xs.filter(a=>a.estado===k).sort((a,b)=>a.entrega<b.entrega?-1:1),open=abiertos[k]!==false;
-   return `<tr class="grupo"><td colspan="8"><button data-a="grupo" data-v="${k}">${open?'▾':'▸'} ${pillA(k)} <span class="sub">${ys.length}</span></button></td></tr>`+(open?ys.map(a=>`<tr class="f" data-a="verA" data-n="${a.nro}">
-    <td class="nw"><b>${esc(a.cliente)}</b><div class="sub">${a.nro}</div></td>
+   return `<tr class="grupo"><td colspan="9"><button data-a="grupo" data-v="${k}">${open?'▾':'▸'} ${pillA(k)} <span class="sub">${ys.length}</span></button></td></tr>`+(open?ys.map(a=>`<tr class="f" data-a="verA" data-n="${a.nro}">
+    <td><b>${esc(a.cliente)}</b><div class="sub">${a.nro}</div></td>
     <td>${a.prendas.map(p=>`<div class="sub" style="color:var(--texto)">${p.tareas.map(x=>esc(tar(x.id)?.n)+(x.med?' <b>'+esc(x.med)+'</b>':'')).join(' · ')}</div>`).join('')}</td>
-    <td class="nw">${tagO(a)}<div class="sub">${esc(a.ref)}</div></td><td class="nw">${esc(sas(a.sastre).n)}</td>
+    <td>${tagO(a)}<div class="sub">${esc(a.ref)}</div></td><td>${esc(sas(a.sastre).n)}</td>
     <td class="nw">${atrasado(a)?`<span class="tag rojo">Atrasado · ${fD(a.entrega)}</span>`:a.entrega===HOY&&pendA(a)?'<span class="tag amar">Hoy</span>':fD(a.entrega)}</td>
-    <td class="nw">${hm(minA(a))}</td><td>${a.bolsa?'<span class="tag">Dejó bolsa</span>':''}${a.estado==='local'?' <span class="tag verde">Cliente avisado</span>':''}</td>
-    <td class="nw">${i<4?`<button class="sigbtn" data-a="avanzar" data-n="${a.nro}">${SIG[i]}</button> `:''}<button class="ojo" data-a="verA" data-n="${a.nro}" aria-label="Ver arreglo">${ic('ojo')}</button></td></tr>`).join(''):'')}).join('')}</table></div></div>`;
+    <td class="nw op">${hm(minA(a))}</td><td class="op">${a.bolsa?'<span class="tag">Dejó bolsa</span>':''}${a.estado==='local'?' <span class="tag verde">Cliente avisado</span>':''}</td>
+    <td class="nw">${i<4?`<button class="sigbtn" data-a="avanzar" data-n="${a.nro}">${SIG[i]}</button> `:''}<button class="ojo op" data-a="verA" data-n="${a.nro}" aria-label="Ver arreglo">${ic('ojo')}</button></td></tr>`).join(''):'')}).join('')}</table></div></div>`;
 }
 
 function vVentas(){
  const nuevas=S.ventas.filter(v=>v.estado==='nueva'),hechas=S.ventas.filter(v=>v.estado!=='nueva');
  return `<div class="panel"><div class="cab"><h1>${ic('ven')}Ventas de Dux</h1><div class="der"><button class="btn" data-a="sync">${ic('ref')}Buscar ventas nuevas</button></div></div>
   <p class="desc">Cada venta que se factura en Dux aparece acá sola. Solo hay que marcar si lleva arreglo.</p>
-  <div class="tabla"><table><tr><th>Factura</th><th>Hora</th><th>Cliente</th><th>Local</th><th>Vendedor</th><th>Artículos</th><th>Total</th><th>Acciones</th></tr>
-  ${nuevas.map(v=>`<tr><td class="nw">${v.nro}</td><td>${v.hora}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td>${esc(v.vendedor)}</td><td class="prod">${v.items.map(esc).join('<br>')}</td><td class="nw">${plata(v.total)}</td>
+  <div class="tabla"><table><tr><th>Factura</th><th>Hora</th><th>Cliente</th><th class="op">Local</th><th class="op">Vendedor</th><th>Artículos</th><th>Total</th><th>Acciones</th></tr>
+  ${nuevas.map(v=>`<tr><td class="nw">${v.nro}</td><td>${v.hora}</td><td><b>${esc(v.cliente)}</b></td><td class="op">${esc(v.local)}</td><td class="op">${esc(v.vendedor)}</td><td class="prod">${v.items.map(esc).join('<br>')}</td><td class="nw">${plata(v.total)}</td>
    <td class="nw"><button class="btn s p" data-a="llevaArr" data-v="${v.id}">Lleva arreglo</button> <button class="btn s" data-a="noLleva" data-v="${v.id}">No lleva</button></td></tr>`).join('')||'<tr><td colspan="8" class="vacio">No hay ventas nuevas.</td></tr>'}</table></div>
   ${hechas.length?`<h3 class="t" style="margin-top:24px">Ya revisadas</h3><div class="tabla"><table>${hechas.map(v=>{const a=S.arreglos.find(x=>x.nro===v.arreglo);return `<tr${a?` class="f" data-a="verA" data-n="${a.nro}"`:''}><td class="nw">${v.nro}</td><td>${fC(v.fecha)}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td>${a?pillA(a.estado)+` <span class="sub">${a.nro}</span>`:'<span class="tag">No lleva arreglo</span>'}</td></tr>`}).join('')}</table></div>`:''}</div>`;
 }
