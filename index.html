@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Copia la cara del Rental POS de Alugable: blanco, azul marino, ítem activo en azul, estados en píldoras de color */
-:root{--azul:#1F6FB8;--marino:#12233F;--texto:#1E293B;--gris:#64748B;--gris2:#94A3B8;--borde:#E2E8F0;--claro:#F8FAFC;--r:10px}
+/* Misma cara que el Rental POS de Alugable: blanco, azul marino, ítem activo en azul, estados en píldoras de color */
+:root{--azul:#1F6FB8;--marino:#12233F;--texto:#1E293B;--gris:#64748B;--gris2:#94A3B8;--borde:#E2E8F0;--claro:#F8FAFC}
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased}
 body{margin:0;font:14px/1.5 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--texto);background:#fff}
@@ -18,11 +18,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.app>div{min-width:0}
 aside{border-right:1px solid var(--borde);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff}
-.logo{padding:16px 16px 14px;border-bottom:1px solid var(--borde)}
+.logo{padding:16px 16px 12px}
 .logo b{display:flex;gap:8px;align-items:center;font-size:18px;color:var(--marino)}
-.logo small{color:var(--gris);font-size:12px}
-.menu{padding:8px;overflow:auto;flex:1}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 12px 6px;padding:4px;background:#F1F5F9;border-radius:10px}
+.modo button{border:0;background:none;border-radius:7px;padding:7px 0;font-weight:500;color:var(--gris)}
+.modo button.on{background:#fff;color:var(--marino);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.menu{padding:4px 8px 8px;overflow:auto;flex:1;border-top:1px solid var(--borde)}
 .grp{font-size:12px;font-weight:600;color:var(--gris);padding:14px 12px 6px}
 .it{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 12px;border-radius:8px;color:#334155;text-align:left;margin-bottom:2px}
 .it:hover{background:#F1F5F9}
@@ -30,7 +33,7 @@ aside{border-right:1px solid var(--borde);position:sticky;top:0;height:100vh;dis
 .it svg{width:17px;height:17px;flex:none}
 .it .n{margin-left:auto;font-size:11px;font-weight:600;background:#EF4444;color:#fff;border-radius:9px;padding:0 7px;line-height:18px}
 .it.on .n{background:#fff;color:var(--azul)}
-.salir{border-top:1px solid var(--borde);padding:14px 20px;color:#334155;font-size:14px}
+.salir{border-top:1px solid var(--borde);padding:14px 20px;color:#334155;font-size:13px}
 .top{height:56px;border-bottom:1px solid var(--borde);display:flex;align-items:center;padding:0 24px;gap:14px}
 .top b{color:var(--marino);font-size:15px}
 .top small{display:block;color:var(--gris);font-size:12px;line-height:1.1}
@@ -41,8 +44,10 @@ main{padding:24px;min-width:0}
 .cab{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
 .cab h1{margin:0;font-size:24px;color:var(--marino);display:flex;gap:10px;align-items:center}
 .cab h1 svg{width:22px;height:22px}
-.cab .der{margin-left:auto;display:flex;gap:8px}
+.cab .der{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .desc{color:var(--gris);margin:-12px 0 18px}
+h3.t{color:var(--marino);font-size:16px;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+h3.t svg{width:18px;height:18px}
 .btn{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:8px 14px;display:inline-flex;gap:8px;align-items:center;font-weight:500;color:var(--marino);white-space:nowrap}
 .btn:hover{background:var(--claro)}
 .btn.p{background:var(--marino);color:#fff;border-color:var(--marino)}
@@ -58,6 +63,7 @@ main{padding:24px;min-width:0}
 .filtros{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
 .buscar{flex:1;min-width:220px;border:1px solid var(--borde);border-radius:8px;padding:9px 12px}
 .in{border:1px solid var(--borde);border-radius:8px;padding:9px 11px;background:#fff;width:100%}
+.in.c{width:auto}
 .chip{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
 .chip.on{background:var(--marino);border-color:var(--marino);color:#fff}
 .tabla{overflow-x:auto}
@@ -68,16 +74,28 @@ td{padding:13px 10px;border-bottom:1px solid var(--borde);vertical-align:middle}
 tr.f{cursor:pointer}
 tr.f:hover td{background:var(--claro)}
 .prod{font-weight:600;text-transform:uppercase;font-size:13px;color:var(--marino);line-height:1.35}
-.cant{display:inline-grid;place-items:center;min-width:22px;height:22px;border:1px solid var(--borde);border-radius:11px;font-size:12px;font-weight:600}
+.cant{display:inline-grid;place-items:center;min-width:22px;height:22px;border:1px solid var(--borde);border-radius:11px;font-size:12px;font-weight:600;padding:0 6px}
 .sub{color:var(--gris);font-size:12px}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
 .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;background:#F1F5F9;color:#334155;white-space:nowrap}
 .tag.rojo{background:#FEE2E2;color:#B91C1C}.tag.amar{background:#FEF3C7;color:#92400E}.tag.verde{background:#DCFCE7;color:#166534}.tag.azul{background:#DBEAFE;color:#1E40AF}
-.ojo{border:1px solid var(--borde);background:#fff;border-radius:8px;width:38px;height:38px;display:grid;place-items:center;color:var(--marino)}
+.ojo{border:1px solid var(--borde);background:#fff;border-radius:8px;width:38px;height:38px;display:inline-grid;place-items:center;color:var(--marino);vertical-align:middle}
 .ojo:hover{background:var(--claro)}
 .ojo svg{width:18px;height:18px}
+.ojo.rojo{color:#DC2626}
 .pie-t{display:flex;justify-content:space-between;color:var(--gris);font-size:13px;padding-top:12px}
 .vacio{padding:28px;text-align:center;color:var(--gris)}
+/* dashboard */
+.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.met{border:1px solid var(--borde);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.met span{color:var(--gris);font-size:13px}
+.met b{display:block;font-size:24px;color:var(--marino);font-variant-numeric:tabular-nums}
+.met svg{width:26px;height:26px;color:var(--gris)}
+.dos{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.graf{border:1px solid var(--borde);border-radius:12px;padding:16px}
+.top5 li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--borde)}
+.top5{list-style:none;margin:0;padding:0}
+.top5 .num{color:var(--gris);font-weight:600;width:26px}
 /* modal */
 .fondo{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:20px;z-index:20}
 .modal{background:#fff;border-radius:14px;width:min(640px,100%);max-height:92vh;overflow:auto;padding:24px;position:relative}
@@ -85,14 +103,15 @@ tr.f:hover td{background:var(--claro)}
 .x{position:absolute;top:16px;right:16px;border:1px solid var(--borde);background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;color:var(--gris)}
 .mt{display:flex;gap:10px;align-items:center;margin:0 40px 18px 0;flex-wrap:wrap}
 .mt h3{margin:0;font-size:20px;color:var(--marino)}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:16px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:12px}
 .kv span{display:block;color:var(--gris);font-size:13px}
 .kv b{font-weight:500}
 .sec{border-top:1px solid var(--borde);padding-top:16px;margin-top:16px}
 .sec h4{margin:0 0 12px;font-size:15px;color:var(--marino);display:flex;gap:8px;align-items:center}
 .sec h4 svg{width:17px;height:17px}
-.sec h4 .der{margin-left:auto;display:flex;gap:6px}
-.linea{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.sec h4 .der{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.linea{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pagos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pago{border:1px solid var(--borde);border-radius:10px;padding:12px}
 .pago.ok{background:#F0FDF4;border-color:#BBF7D0}
@@ -102,13 +121,16 @@ tr.f:hover td{background:var(--claro)}
 .campos label{display:block;font-weight:600;font-size:13px;color:#334155}
 .campos label .in{margin-top:5px;font-weight:400}
 .campos .ancho{grid-column:1/-1}
-.subt{grid-column:1/-1;color:var(--gris);font-size:13px;margin-top:6px}
+.subt{grid-column:1/-1;color:var(--marino);font-weight:600;font-size:14px;margin-top:8px;padding-top:12px;border-top:1px solid var(--borde)}
 .pies{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .auto{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px 14px;margin-top:14px}
 .auto b{color:#1E3A8A}
 .aviso{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
 .aviso.rojo{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
 .aviso.verde{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.aviso.gris{background:var(--claro);border:1px solid var(--borde)}
+.toggle{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+.toggle input{width:40px;height:22px;accent-color:var(--marino)}
 .estados{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .estados button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
 .estados button i{width:8px;height:8px;border-radius:50%}
@@ -120,6 +142,7 @@ tr.f:hover td{background:var(--claro)}
 .hist{list-style:none;margin:0;padding:0;font-size:13px}
 .hist li{padding:5px 0;border-bottom:1px dashed var(--borde);display:flex;gap:12px}
 .hist time{color:var(--gris);min-width:96px}
+.contrato{border:1px solid var(--borde);border-radius:10px;padding:18px;font-size:13px;line-height:1.6;background:var(--claro)}
 /* carga de sastres */
 .cargas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
 .carga{border:1px solid var(--borde);border-radius:12px;padding:12px 14px}
@@ -132,20 +155,26 @@ tr.f:hover td{background:var(--claro)}
 .sigbtn{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:500;color:var(--marino);white-space:nowrap}
 .sigbtn:hover{background:var(--marino);color:#fff}
 /* calendario */
+.calbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .cal{overflow-x:auto;border:1px solid var(--borde);border-radius:10px}
 .cal table th,.cal table td{border-right:1px solid var(--borde);padding:0}
-.cal th{text-align:center;font-weight:500;padding:8px 4px;font-size:12px;min-width:44px}
+.cal th{text-align:center;font-weight:500;padding:8px 2px;font-size:12px;min-width:40px}
 .cal th.hoy{background:#DBEAFE;color:#1E40AF}
 .cal th.fin{background:#F1F5F9}
 .cal td.p{padding:10px 12px;min-width:230px;position:sticky;left:0;background:#fff;z-index:1}
 .cal td.c{height:46px;position:relative}
+.cal td.c.hoy{background:#EFF6FF}
 .cal .b{position:absolute;left:0;right:0;top:12px;height:22px;font-size:11px;color:#fff;padding:2px 5px;overflow:hidden;white-space:nowrap;cursor:pointer}
 .cal .b.ini{border-radius:6px 0 0 6px;margin-left:3px}.cal .b.finb{border-radius:0 6px 6px 0;margin-right:3px}.cal .b.ini.finb{border-radius:6px}
+.cal .b.lbl{overflow:visible;z-index:2}
 .cal .b.log{background:repeating-linear-gradient(45deg,#E2E8F0,#E2E8F0 4px,#F8FAFC 4px,#F8FAFC 8px)!important;color:var(--gris)}
+.cal .b.blo{background:#475569!important}
 .ley{display:flex;gap:16px;font-size:13px;color:var(--gris);margin-top:12px;flex-wrap:wrap}
 .ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.sw{width:38px;height:22px;border-radius:11px;background:var(--marino);display:inline-block;position:relative}
-.sw::after{content:'';position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sw{appearance:none;width:38px;height:22px;border-radius:11px;background:#CBD5E1;position:relative;cursor:pointer;vertical-align:middle;margin:0}
+.sw:checked{background:var(--marino)}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked::after{left:19px}
 .foto{width:38px;height:38px;border-radius:8px;background:#F1F5F9;display:grid;place-items:center;color:var(--gris)}
 .foto svg{width:18px;height:18px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--marino);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;box-shadow:0 8px 24px rgba(15,23,42,.2);max-width:90vw}
@@ -158,13 +187,14 @@ tr.f:hover td{background:var(--claro)}
 .prev{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;background:#F1F5F9;padding:16px;border-radius:10px}
 .prev .pompa{background:#fff;padding:12px;border:1px solid var(--borde);page-break-after:auto}
 @media print{@page{size:80mm auto;margin:3mm}body *{visibility:hidden}#imp,#imp *{visibility:visible}#imp{display:block;position:absolute;left:0;top:0}}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.campos,.kv,.pagos{grid-template-columns:1fr}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.campos,.kv,.pagos,.metricas,.dos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
  <aside>
   <div class="logo"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Otto.Sistema</b></div>
+  <div class="modo" id="modo"></div>
   <div class="menu" id="menu"></div>
   <div class="salir">Demo con datos de ejemplo · <a href="#" data-a="reiniciar" style="color:var(--azul)">reiniciar</a></div>
  </aside>
@@ -183,46 +213,60 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const deI=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const mas=(s,n)=>{const d=deI(s);d.setDate(d.getDate()+n);return iso(d)};
 const HOY=iso(hoyD),H=n=>mas(HOY,n);
-const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DIA=['dom','lun','mar','mié','jue','vie','sáb'];
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],DIA=['dom','lun','mar','mié','jue','vie','sáb'];
 const p2=n=>String(n).padStart(2,'0');
 const fC=s=>{const d=deI(s);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)};
 const fL=s=>{const d=deI(s);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()};
 const fM=s=>{const d=deI(s);return p2(d.getDate())+' '+MES[d.getMonth()]};
 const fD=s=>{if(!s)return '—';const d=deI(s);return DIA[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
 const dias=(a,b)=>Math.round((deI(b)-deI(a))/864e5);
-const plata=n=>'$ '+Number(n||0).toLocaleString('es-AR');
+const plata=n=>(n<0?'- ':'')+'$ '+Math.abs(Number(n||0)).toLocaleString('es-AR');
 const hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const cerrado=s=>deI(s).getDay()===0||['12-25','01-01'].includes(s.slice(5)); // el taller no trabaja domingos ni feriados
 const ahora=()=>fD(HOY)+' '+new Date().toTimeString().slice(0,5);
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
 const ICON={
+ dash:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
  res:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  prod:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+ cli:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',
  cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+ doc:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
  arr:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
  ven:'<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  tie:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  ojo:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+ lapiz:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
+ tacho:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
  imp:'<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
  mas:'<path d="M12 5v14M5 12h14"/>',
  bajar:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ subir:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
  ref:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15"/>',
  pago:'<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>',
+ plata:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>',
+ sube:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+ caja:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/>',
  camion:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
- wa:'<path d="M21 11.5a8.4 8.4 0 01-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1121 11.5z"/>'};
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
+ wa:'<path d="M21 11.5a8.4 8.4 0 01-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1121 11.5z"/>',
+ alerta:'<path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/>'};
 const ic=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${w?` style="width:${w}px;height:${w}px"`:''}>${ICON[k]}</svg>`;
 
-// estados de reserva (como Alugable) y de arreglo (como ClickUp del taller)
-const ER={pend:['Pendiente de firma','#6366F1'],conf:['Confirmada','#22C55E'],entr:['Entregada','#3B82F6'],dev:['Devuelta','#64748B'],canc:['Cancelada','#EF4444']};
+// estados de reserva (como Alugable) y de arreglo (como el ClickUp del taller)
+const ER={pend:['Pendiente de firma','#6366F1'],conf:['Confirmada','#22C55E'],entr:['Entregada','#3B82F6'],dev:['Devuelta','#64748B'],cerr:['Cerrada','#0F172A'],canc:['Cancelada','#EF4444']};
 const EA=[['enviar','Por enviar','#94A3B8'],['taller','Recibido en taller','#3B82F6'],['listo','Listo','#F59E0B'],['local','Devuelto a local','#22C55E'],['retirado','Retirado','#64748B']];
 const EAk=Object.fromEntries(EA.map(e=>[e[0],e]));
 const SIG=['Mandar al taller','Marcar listo','Devolver al local','Lo retiró'];
+const MEDIOS=['Efectivo','Débito','Crédito','Transferencia','Mercado Pago'];
 const pillR=k=>`<span class="pill" style="background:${ER[k][1]}">${ER[k][0]}</span>`;
 const pillA=k=>`<span class="pill" style="background:${EAk[k][2]}">${EAk[k][1]}</span>`;
 
-// ---------- datos de ejemplo ----------
+// ---------- datos de ejemplo (inventados) ----------
 function semilla(){
- const P=(id,n,precio,stock,tipo)=>({id,n,precio,stock,tipo});
+ const P=(id,n,precio,stock,tipo)=>({id,n,precio,stock,tipo,min:1,max:15,activo:true,market:true});
  const productos=[
   P('p1','AMBO TECH II - AZUL OSCURO / 54',215000,2,'ambo'),P('p2','AMBO TECH II - AZUL OSCURO / 56',215000,1,'ambo'),
   P('p3','BLAZER LISO - NEGRO / 50',160000,2,'saco'),P('p4','AMBO NIÑO - AZUL CLARO / 14',200000,1,'ambo'),
@@ -234,15 +278,18 @@ function semilla(){
   {id:'cintura',n:'Pantalón · cintura',min:25},{id:'ruedo',n:'Pantalón · largo (ruedo)',min:15},{id:'piernas',n:'Pantalón · entallar piernas',min:30},
   {id:'cmanga',n:'Camisa · mangas',min:25},{id:'otros',n:'Otros',min:20}];
  const sastres=[{id:'otto',n:'Taller Mr. Otto',h:9},{id:'arturo',n:'Arturo (sastre)',h:4},{id:'valentin',n:'Valentín (sastre)',h:3}];
- const R=(nro,cre,cliente,tel,email,items,ini,fin,estado,pagado,med,arreglo)=>({nro,cre,cliente,tel,email,dni:'',evento:'',items,ini,fin,estado,pagado,deposito:false,med,arreglo,notas:'',vendedor:''});
+ const pg=(f,c,m,medio,fact)=>({f,c,m,medio,fact});
+ const R=(nro,cre,cliente,tel,email,items,ini,fin,estado,pagado,med,arreglo)=>({nro,cre,cliente,tel,email,dni:'',cuil:'',evento:'',lugar:'',items,adic:[],ini,fin,estado,pagado,deposito:false,liquidado:false,danos:[],extra:0,log:true,med,arreglo,notas:'',vendedor:'',
+  pagos:pagado?[pg(cre,'Alquiler',0,'Débito','FC B 0003-000'+(12000+nro))]:[]});
  const reservas=[
   R(629,H(-1),'Nicolás Paredes','3415550101','',[{pid:'p1',ctd:1}],H(2),H(4),'pend',false,{manga:'-1,5 cm',largo:'-3 cm'},'A-3310'),
   R(628,H(-1),'Juan Ibarra','3415550102','juan.ibarra@ejemplo.com',[{pid:'p3',ctd:1}],H(1),H(6),'conf',true,{},null),
   R(627,H(-1),'Tomás Benedetti','3415550103','',[{pid:'p4',ctd:1}],H(1),H(7),'conf',true,{cintura:'-2 cm',largo:'-4 cm'},'A-3308'),
   R(626,H(-3),'Walter Quiroga','3415550104','',[{pid:'p5',ctd:1},{pid:'p9',ctd:1}],H(3),H(8),'conf',false,{manga:'+1 cm'},'A-3311'),
-  R(625,H(-4),'Lucas Ferrero','3415550105','',[{pid:'p6',ctd:1}],H(-4),H(-1),'dev',true,{manga:'-1 cm'},'A-3301'),
-  R(624,H(-4),'Esteban Molina','3415550106','',[{pid:'p2',ctd:1}],H(-1),H(1),'entr',true,{largo:'-2 cm'},'A-3305'),
+  R(625,H(-9),'Lucas Ferrero','3415550105','',[{pid:'p6',ctd:1}],H(-4),H(-1),'dev',true,{manga:'-1 cm'},'A-3301'),
+  R(624,H(-6),'Esteban Molina','3415550106','',[{pid:'p2',ctd:1}],H(-1),H(1),'entr',true,{largo:'-2 cm'},'A-3305'),
   R(623,H(-4),'Pablo Rinaldi','3415550107','',[{pid:'p8',ctd:1},{pid:'p10',ctd:1}],H(17),H(20),'conf',false,{cintura:'+1 cm'},'A-3312')];
+ reservas.forEach(r=>{r.pagos.forEach(p=>p.m=r.items.reduce((s,i)=>s+productos.find(x=>x.id===i.pid).precio*i.ctd,0))});
  const T=(id,med)=>({id,med});
  const A=(nro,origen,ref,cliente,tel,prendas,sastre,entrega,estado,bolsa)=>({nro,origen,ref,cliente,tel,prendas,sastre,entrega,estado,bolsa,hist:[{f:fD(mas(entrega,-3))+' 11:20',t:origen==='Alquiler'?'Se creó solo desde la reserva '+ref:'Llegó de Dux con la factura '+ref}]});
  const arreglos=[
@@ -255,20 +302,27 @@ function semilla(){
   A('A-3306','Venta','FC B 0001-00034101','Pablo Ruiz','3415559123',[{art:'PANTALÓN VESTIR GRIS - 44',tareas:[T('ruedo','')]}],'arturo',H(-1),'local',true),
   A('A-3309','Venta','FC B 0002-00008790','Jorge Molina','3415550042',[{art:'CAMISA SLIM CELESTE - 42',tareas:[T('cmanga',''),T('otros','entallar')]}],'otto',H(-1),'taller',false)];
  const ventas=[
-  {id:'v1',nro:'FC B 0001-00034152',fecha:HOY,hora:'10:42',local:'Casa Central · Rioja',cliente:'Silvia Castaños',tel:'3415551201',total:389000,items:['AMBO SLIM AZUL / 48','CORBATA SEDA BORDÓ'],estado:'nueva'},
-  {id:'v2',nro:'FC B 0002-00008815',fecha:HOY,hora:'11:05',local:'Córdoba 1369',cliente:'Martín Ferreyra',tel:'',total:121000,items:['CAMISA SLIM BLANCA - 41','PANTALÓN VESTIR GRIS - 44'],estado:'nueva'},
-  {id:'v3',nro:'FC A 0001-00034155',fecha:HOY,hora:'11:30',local:'Casa Central · Rioja',cliente:'Grupo Andes SRL',tel:'3415558890',total:1047000,items:['3 × AMBO CLÁSICO NEGRO / 50'],estado:'nueva'}];
- return {dia:HOY,productos,tareas,sastres,reservas,arreglos,ventas,sig:{res:630,arr:3313}};
+  {id:'v1',nro:'FC B 0001-00034152',fecha:HOY,hora:'10:42',local:'Casa Central · Rioja',vendedor:'Nicolás',cliente:'Silvia Castaños',tel:'3415551201',total:389000,items:['AMBO SLIM AZUL / 48','CORBATA SEDA BORDÓ'],estado:'nueva'},
+  {id:'v2',nro:'FC B 0002-00008815',fecha:HOY,hora:'11:05',local:'Córdoba 1369',vendedor:'Agustina',cliente:'Martín Ferreyra',tel:'',total:121000,items:['CAMISA SLIM BLANCA - 41','PANTALÓN VESTIR GRIS - 44'],estado:'nueva'},
+  {id:'v3',nro:'FC A 0001-00034155',fecha:HOY,hora:'11:30',local:'Casa Central · Rioja',vendedor:'Nicolás',cliente:'Grupo Andes SRL',tel:'3415558890',total:1047000,items:['3 × AMBO CLÁSICO NEGRO / 50'],estado:'nueva'},
+  {id:'v4',nro:'FC B 0001-00034101',fecha:H(-3),hora:'16:10',local:'Casa Central · Rioja',vendedor:'Sofía',cliente:'Pablo Ruiz',tel:'3415559123',total:98000,items:['PANTALÓN VESTIR GRIS - 44'],estado:'hecha',arreglo:'A-3306'},
+  {id:'v5',nro:'FC B 0002-00008790',fecha:H(-3),hora:'12:40',local:'Córdoba 1369',vendedor:'Agustina',cliente:'Jorge Molina',tel:'3415550042',total:64000,items:['CAMISA SLIM CELESTE - 42'],estado:'hecha',arreglo:'A-3309'}];
+ // serie de los últimos 30 días para el gráfico (alquiler y ventas)
+ const serieA=Array.from({length:30},(_,i)=>Math.round((Math.sin(i*1.7)+1.3)*900000+(i%7===5?1400000:0)));
+ const serieV=Array.from({length:30},(_,i)=>Math.round((Math.cos(i*1.3)+1.4)*600000+(i%7===4?900000:0)));
+ const top=[['PAÑUELO',12,24000],['CORBATA AP - AZUL L',11,93500],['CAMISA VESTIR LISA BLANCO - 42',11,275000],['CAMISA VESTIR LISA BLANCO - 40',10,250000],['CINTO VESTIR NEGRO - 95',8,120000]];
+ return {dia:HOY,productos,tareas,sastres,reservas,arreglos,ventas,bloqueos:[],serieA,serieV,top,cfg:{prep:5,dev:2,acond:8},sig:{res:630,arr:3313}};
 }
-let S;try{S=JSON.parse(localStorage.getItem('otto-alugable-demo'))}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem('otto-sistema-v3'))}catch(e){}
 if(!S||S.dia!==HOY)S=semilla();
-const guardar=()=>localStorage.setItem('otto-alugable-demo',JSON.stringify(S));guardar();
+const guardar=()=>localStorage.setItem('otto-sistema-v3',JSON.stringify(S));guardar();
 
 // ---------- cálculos ----------
 const prod=id=>S.productos.find(p=>p.id===id);
 const tar=id=>S.tareas.find(t=>t.id===id);
 const sas=id=>S.sastres.find(s=>s.id===id);
-const total=r=>r.items.reduce((s,i)=>s+prod(i.pid).precio*i.ctd,0);
+const total=r=>r.items.reduce((s,i)=>s+prod(i.pid).precio*i.ctd,0)+r.adic.reduce((s,c)=>s+(+c.m||0),0);
+const danos=r=>r.danos.reduce((s,d)=>s+(+d.m||0),0);
 const minA=a=>a.prendas.reduce((s,p)=>s+p.tareas.reduce((x,t)=>x+(tar(t.id)?.min||0),0),0);
 const pendA=a=>a.estado==='enviar'||a.estado==='taller';
 const carga=(sid,dia,sin)=>S.arreglos.filter(a=>a.sastre===sid&&a.entrega===dia&&pendA(a)&&a.nro!==sin).reduce((s,a)=>s+minA(a),0);
@@ -284,26 +338,58 @@ function sugerir(retiro,mins,sin){
 function tareasDe(med){const t=[];if(med.manga)t.push({id:'manga',med:med.manga});if(med.cintura)t.push({id:'cintura',med:med.cintura});if(med.largo)t.push({id:'ruedo',med:med.largo});if(med.otros)t.push({id:'otros',med:med.otros});return t}
 function prendasDe(items,med){const t=tareasDe(med);if(!t.length)return [];
  return items.map(i=>prod(i.pid)).filter(p=>p.tipo==='ambo'||p.tipo==='saco').map(p=>({art:p.n,tareas:t.filter(x=>p.tipo==='ambo'||x.id==='manga'||x.id==='otros')})).filter(p=>p.tareas.length)}
-const ocupa=r=>[r.ini,mas(r.fin,2)]; // 2 días para tintorería y volverlo a su medida
-function libres(pid,ini,fin,sin){const p=prod(pid);const usadas=S.reservas.filter(r=>r.estado!=='canc'&&r.nro!==sin&&ocupa(r)[0]<=fin&&ocupa(r)[1]>=ini).reduce((s,r)=>s+r.items.filter(i=>i.pid===pid).reduce((x,i)=>x+i.ctd,0),0);return p.stock-usadas}
+// días que la prenda no está disponible: preparación antes, devolución + acondicionamiento después (como la logística de Alugable)
+const ocupa=r=>r.log?[mas(r.ini,-S.cfg.prep),mas(r.fin,S.cfg.dev+S.cfg.acond+r.extra)]:[r.ini,mas(r.fin,r.extra)];
+function libres(pid,ini,fin,sin,log=true){const p=prod(pid);const a=log?mas(ini,-S.cfg.prep):ini,b=log?mas(fin,S.cfg.dev+S.cfg.acond):fin;
+ const usadas=S.reservas.filter(r=>!['canc','cerr'].includes(r.estado)&&r.nro!=sin&&ocupa(r)[0]<=b&&ocupa(r)[1]>=a).reduce((s,r)=>s+r.items.filter(i=>i.pid===pid).reduce((x,i)=>x+i.ctd,0),0);
+ const blo=S.bloqueos.filter(x=>x.pid===pid&&x.desde<=b&&x.hasta>=a).reduce((s,x)=>s+x.ctd,0);return p.stock-usadas-blo}
 const anotar=(a,t)=>a.hist.unshift({f:ahora(),t});
+function clientes(){const m=new Map();const add=(n,tel,email,tipo,monto,f)=>{const k=norm(n);if(!m.has(k))m.set(k,{n,tel:'',email:'',res:0,ven:0,gasto:0,ult:f});const c=m.get(k);if(tel&&!c.tel)c.tel=tel;if(email&&!c.email)c.email=email;c[tipo]++;c.gasto+=monto;if(f>c.ult)c.ult=f};
+ S.reservas.filter(r=>r.estado!=='canc').forEach(r=>add(r.cliente,r.tel,r.email,'res',total(r),r.cre));S.ventas.forEach(v=>add(v.cliente,v.tel,'','ven',v.total,v.fecha));return [...m.values()]}
+function descargar(nombre,filas){const csv=filas.map(f=>f.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=nombre;a.click();toast('Se descargó '+nombre)}
+
+// ---------- menú: Alquiler y Ventas separados ----------
+let modo='alquiler',vista='dash';
+let tabR='todas',qR='',qP='',qA='',qC='',qPg='',fSas='todos',abiertos={retirado:false},calMes=HOY.slice(0,7),qCal='',tabP='manual';
+const MENU={
+ alquiler:[['General',[['dash','dash','Dashboard']]],['Gestión de alquileres',[['reservas','res','Reservas'],['productos','prod','Productos'],['clientes','cli','Clientes'],['calendario','cal','Calendario'],['pagos','pago','Pagos'],['contratos','doc','Contratos']]],['Taller',[['arreglos','arr','Arreglos de alquiler']]],['Configuración',[['tiempos','tie','Tiempos y logística']]]],
+ ventas:[['General',[['dash','dash','Dashboard']]],['Ventas',[['ventas','ven','Ventas de Dux'],['clientes','cli','Clientes']]],['Taller',[['arreglos','arr','Arreglos de ventas']]],['Configuración',[['tiempos','tie','Tiempos y sastres']]]]};
+const origenModo=()=>modo==='alquiler'?'Alquiler':'Venta';
+function renderMenu(){
+ $('#modo').innerHTML=['alquiler','ventas'].map(m=>`<button class="${modo===m?'on':''}" data-a="modo" data-v="${m}">${m==='alquiler'?'Alquiler':'Ventas'}</button>`).join('');
+ const badge={arreglos:S.arreglos.filter(a=>a.origen===origenModo()&&atrasado(a)).length,ventas:S.ventas.filter(v=>v.estado==='nueva').length,contratos:S.reservas.filter(r=>r.estado==='pend').length};
+ $('#menu').innerHTML=MENU[modo].map(([g,its])=>`<div class="grp">${g}</div>`+its.map(([k,i,t])=>`<button class="it${vista===k?' on':''}" data-a="vista" data-v="${k}">${ic(i)}${t}${badge[k]?`<span class="n">${badge[k]}</span>`:''}</button>`).join('')).join('');
+ $('#titulo').textContent=(modo==='alquiler'?'Alquiler · ':'Ventas · ')+MENU[modo].flatMap(g=>g[1]).find(x=>x[0]===vista)[2];
+}
+function render(){renderMenu();$('#main').innerHTML={dash:vDash,reservas:vReservas,productos:vProductos,clientes:vClientes,calendario:vCalendario,pagos:vPagos,contratos:vContratos,arreglos:vArreglos,ventas:vVentas,tiempos:vTiempos}[vista]();
+ const c=$('.cal'),h=c&&c.querySelector('th.hoy');if(h)c.scrollLeft=h.offsetLeft-c.querySelector('td.p').offsetWidth-80} // el calendario arranca mostrando hoy
 
 // ---------- vistas ----------
-let vista='reservas',tabR='todas',qR='',qP='',qA='',fSas='todos',abiertos={retirado:false},calIni=H(-3);
-const MENU=[['Gestión de alquileres',[['reservas','res','Reservas'],['productos','prod','Productos'],['calendario','cal','Calendario']]],
- ['Taller',[['arreglos','arr','Arreglos'],['ventas','ven','Ventas de Dux']]],['Configuración',[['tiempos','tie','Tiempos y sastres']]]];
-function renderMenu(){
- const badge={arreglos:S.arreglos.filter(atrasado).length,ventas:S.ventas.filter(v=>v.estado==='nueva').length};
- $('#menu').innerHTML=MENU.map(([g,its])=>`<div class="grp">${g}</div>`+its.map(([k,i,t])=>`<button class="it${vista===k?' on':''}" data-a="vista" data-v="${k}">${ic(i)}${t}${badge[k]?`<span class="n">${badge[k]}</span>`:''}</button>`).join('')).join('');
- $('#titulo').textContent=MENU.flatMap(g=>g[1]).find(x=>x[0]===vista)[2];
+function grafico(serie){const w=760,h=220,mx=Math.max(...serie)*1.1,px=i=>40+i*(w-50)/(serie.length-1),py=v=>h-24-v/mx*(h-40);
+ const d=serie.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join(' ');
+ const lineas=[0,.25,.5,.75,1].map(f=>`<line x1="40" x2="${w-10}" y1="${py(mx*f/1.1)}" y2="${py(mx*f/1.1)}" stroke="#E2E8F0" stroke-dasharray="3 3"/><text x="0" y="${py(mx*f/1.1)+4}" font-size="10" fill="#64748B">$${Math.round(mx*f/1.1/1000)}k</text>`).join('');
+ const fechas=serie.map((_,i)=>i%5===0?`<text x="${px(i)}" y="${h-6}" font-size="10" fill="#64748B" text-anchor="middle">${fM(H(i-29))}</text>`:'').join('');
+ return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">${lineas}${fechas}<path d="${d} L ${px(serie.length-1)} ${h-24} L 40 ${h-24} Z" fill="#12233F" opacity=".07"/><path d="${d}" fill="none" stroke="#12233F" stroke-width="2"/></svg>`}
+function vDash(){
+ if(modo==='alquiler'){const ing=S.serieA.reduce((s,v)=>s+v,0),n=115+S.reservas.filter(r=>r.cre>=H(-29)).length;
+  const hoyR=S.reservas.filter(r=>r.ini===HOY||r.fin===HOY);
+  return `<div class="panel"><div class="cab"><h1>Dashboard</h1><div class="der"><select class="in c"><option>Últimos 30 días</option></select></div></div>
+   <h3 class="t">${ic('dash')}Métricas</h3>
+   <div class="metricas"><div class="met"><div><span>Ingresos</span><b>${plata(ing)}</b></div>${ic('plata')}</div><div class="met"><div><span>Reservas</span><b>${n}</b></div>${ic('sube')}</div><div class="met"><div><span>Ticket promedio</span><b>${plata(Math.round(ing/n))}</b></div>${ic('caja')}</div></div>
+   <div class="dos"><div class="graf"><div class="sub" style="margin-bottom:6px;color:var(--texto);font-weight:500">Ingresos en el tiempo · Por día</div>${grafico(S.serieA)}</div>
+    <div class="graf"><div style="font-weight:600;color:var(--marino);margin-bottom:6px">Productos más alquilados</div><ul class="top5">${S.top.map((t,i)=>`<li><span class="num">#${i+1}</span><div style="flex:1"><div class="prod" style="font-size:12px">${esc(t[0])}</div><div class="sub">${t[1]} alq.</div></div><b>${plata(t[2])}</b></li>`).join('')}</ul></div></div></div>
+   <div class="panel"><h3 class="t">${ic('res')}Hoy</h3>${hoyR.length?`<div class="tabla"><table>${hoyR.map(r=>`<tr class="f" data-a="verR" data-n="${r.nro}"><td>#${r.nro}</td><td><b>${esc(r.cliente)}</b></td><td>${r.ini===HOY?'<span class="tag azul">Retira hoy</span>':'<span class="tag verde">Devuelve hoy</span>'}</td><td>${pillR(r.estado)}</td></tr>`).join('')}</table></div>`:'<p class="sub">Hoy no hay retiros ni devoluciones.</p>'}</div>`}
+ const ing=S.serieV.reduce((s,v)=>s+v,0),n=180+S.ventas.length,pend=S.arreglos.filter(a=>a.origen==='Venta'&&a.estado!=='retirado').length;
+ return `<div class="panel"><div class="cab"><h1>Dashboard</h1><div class="der"><select class="in c"><option>Últimos 30 días</option></select></div></div>
+  <h3 class="t">${ic('dash')}Métricas</h3>
+  <div class="metricas"><div class="met"><div><span>Facturado en Dux</span><b>${plata(ing)}</b></div>${ic('plata')}</div><div class="met"><div><span>Ventas</span><b>${n}</b></div>${ic('sube')}</div><div class="met"><div><span>Arreglos de ventas en curso</span><b>${pend}</b></div>${ic('arr')}</div></div>
+  <div class="graf"><div class="sub" style="margin-bottom:6px;color:var(--texto);font-weight:500">Ventas en el tiempo · Por día</div>${grafico(S.serieV)}</div></div>`;
 }
-function render(){renderMenu();$('#main').innerHTML={reservas:vReservas,productos:vProductos,calendario:vCalendario,arreglos:vArreglos,ventas:vVentas,tiempos:vTiempos}[vista]()}
 
 function vReservas(){
- const n=s=>String(s).toLowerCase();
- let rs=S.reservas.filter(r=>tabR==='todas'||r.estado===tabR).filter(r=>!qR||n(r.cliente+' #'+r.nro).includes(n(qR))).sort((a,b)=>b.nro-a.nro);
- const tabs=[['todas','Todas'],['pend','Pendientes'],['conf','Confirmadas'],['entr','Entregadas'],['dev','Devueltas']];
- return `<div class="panel"><div class="cab"><h1>${ic('res')}Reservas</h1><div class="der"><button class="btn" data-a="toast" data-v="Se descargó el Excel con las reservas">${ic('bajar')}Exportar</button><button class="btn" data-a="toast" data-v="Actualizado">${ic('ref')}</button><button class="btn p" data-a="nueva">${ic('mas')}Nueva reserva</button></div></div>
+ let rs=S.reservas.filter(r=>tabR==='todas'?r.estado!=='canc':r.estado===tabR).filter(r=>!qR||norm(r.cliente+' #'+r.nro).includes(norm(qR))).sort((a,b)=>b.nro-a.nro);
+ const tabs=[['todas','Todas'],['pend','Pendientes de firma'],['conf','Confirmadas'],['entr','Entregadas'],['dev','Devueltas'],['canc','Canceladas']];
+ return `<div class="panel"><div class="cab"><h1>${ic('res')}Reservas</h1><div class="der"><button class="btn" data-a="expR">${ic('bajar')}Exportar</button><button class="btn" data-a="toast" data-v="Actualizado">${ic('ref')}</button><button class="btn p" data-a="nueva">${ic('mas')}Nueva reserva</button></div></div>
   <div class="tabs">${tabs.map(([k,t])=>`<button class="tab${tabR===k?' on':''}" data-a="tabR" data-v="${k}">${t}</button>`).join('')}</div>
   <div class="filtros"><input class="buscar" id="qR" placeholder="Buscar por cliente o número…" value="${esc(qR)}"></div>
   <div class="tabla"><table><tr><th>#</th><th>Fecha</th><th>Productos</th><th>Cant.</th><th>Cliente</th><th>Fechas</th><th>Total</th><th>Origen</th><th>Estado</th><th>Arreglo</th><th>Acciones</th></tr>
@@ -315,113 +401,187 @@ function vReservas(){
 }
 
 function vProductos(){
- const ps=S.productos.filter(p=>!qP||p.n.toLowerCase().includes(qP.toLowerCase()));
- return `<div class="panel"><div class="cab"><h1>${ic('prod')}Productos</h1><div class="der"><button class="btn" data-a="toast" data-v="Se descargó el Excel">${ic('bajar')}Exportar Excel</button><button class="btn p" data-a="toast" data-v="En la demo los productos son de ejemplo">${ic('mas')}Nuevo producto</button></div></div>
-  <p class="desc">${S.productos.length} productos · ${S.productos.length} activos</p>
+ const ps=S.productos.filter(p=>!qP||norm(p.n).includes(norm(qP)));
+ return `<div class="panel"><div class="cab"><h1>${ic('prod')}Productos</h1></div><p class="desc">Gestioná tus productos manuales o sincronizá con Tiendanube</p>
+  <div class="modo" style="width:420px;margin:0 0 18px">${[['manual','Productos manuales'],['tn','Tiendanube']].map(([k,t])=>`<button class="${tabP===k?'on':''}" data-a="tabP" data-v="${k}">${t}</button>`).join('')}</div>
+  ${tabP==='tn'?`<div class="aviso gris">Tiendanube conectada. Los productos de la tienda online se traen solos cada hora y se suman al stock de alquiler. <button class="btn s" data-a="toast" data-v="Tiendanube sincronizada">${ic('ref')}Sincronizar ahora</button></div></div>`:`
+  <div class="cab"><div><b style="font-size:20px;color:var(--marino)">Productos</b><div class="sub">${S.productos.length} productos · ${S.productos.filter(p=>p.activo).length} activos</div></div><div class="der">
+   <button class="btn" data-a="expP">${ic('bajar')}Exportar Excel</button><label class="btn" style="cursor:pointer">${ic('subir')}Importar Excel<input type="file" accept=".csv,.txt" id="impP" hidden></label><button class="btn p" data-a="editP" data-v="">${ic('mas')}Nuevo producto</button></div></div>
   <div class="filtros"><input class="buscar" id="qP" placeholder="Buscar productos…" value="${esc(qP)}" style="max-width:380px"></div>
-  <div class="tabla"><table><tr><th></th><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Libres hoy</th><th>Lleva arreglo</th><th>Activo</th></tr>
-  ${ps.map(p=>`<tr><td><input type="checkbox" aria-label="Elegir"></td><td><div class="foto">${ic('prod')}</div></td><td class="prod">${esc(p.n)}</td><td>${plata(p.precio)}</td><td><span class="cant" style="background:var(--marino);color:#fff;border:0">${p.stock}</span></td><td>${libres(p.id,HOY,HOY)}</td><td>${p.tipo==='ambo'?'Saco y pantalón':p.tipo==='saco'?'Saco':'<span class="sub">No</span>'}</td><td><span class="sw"></span></td></tr>`).join('')}</table></div></div>`;
+  <div class="tabla"><table><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Días mín-máx</th><th>Lleva arreglo</th><th>Activo</th><th>Marketplace</th><th>Acciones</th></tr>
+  ${ps.map(p=>`<tr><td><div class="foto">${ic('prod')}</div></td><td class="prod">${esc(p.n)}</td><td class="nw">${plata(p.precio)}</td><td><span class="cant" style="background:var(--marino);color:#fff;border:0">${p.stock}</span></td><td>${p.min} - ${p.max}</td>
+   <td>${p.tipo==='ambo'?'Saco y pantalón':p.tipo==='saco'?'Saco':'<span class="sub">No</span>'}</td><td><input type="checkbox" class="sw" data-sw="activo:${p.id}"${p.activo?' checked':''} aria-label="Activo"></td><td><input type="checkbox" class="sw" data-sw="market:${p.id}"${p.market?' checked':''} aria-label="Marketplace"></td>
+   <td class="nw"><button class="ojo" data-a="editP" data-v="${p.id}" aria-label="Editar">${ic('lapiz')}</button> <button class="ojo rojo" data-a="borrarP" data-v="${p.id}" aria-label="Borrar">${ic('tacho')}</button></td></tr>`).join('')||'<tr><td colspan="9" class="vacio">No hay productos.</td></tr>'}</table></div></div>`}`;
+}
+
+function vClientes(){
+ const cs=clientes().filter(c=>(modo==='alquiler'?c.res:c.ven)&&(!qC||norm(c.n+c.tel+c.email).includes(norm(qC)))).sort((a,b)=>a.ult<b.ult?1:-1);
+ return `<div class="panel"><div class="cab"><h1>${ic('cli')}Clientes</h1><div class="der"><button class="btn" data-a="expC">${ic('bajar')}Exportar</button></div></div>
+  <p class="desc">Se arma solo con ${modo==='alquiler'?'las reservas':'las ventas de Dux'}. No hay que cargar nada dos veces.</p>
+  <div class="filtros"><input class="buscar" id="qC" placeholder="Buscar por nombre, teléfono o email…" value="${esc(qC)}" style="max-width:420px"></div>
+  <div class="tabla"><table><tr><th>Cliente</th><th>Teléfono</th><th>Email</th><th>${modo==='alquiler'?'Reservas':'Compras'}</th><th>Total</th><th>Última vez</th><th>Acciones</th></tr>
+  ${cs.map(c=>`<tr class="f" data-a="verC" data-v="${esc(c.n)}"><td><b>${esc(c.n)}</b></td><td>${esc(c.tel)||'—'}</td><td>${esc(c.email)||'—'}</td><td><span class="cant">${modo==='alquiler'?c.res:c.ven}</span></td><td class="nw">${plata(c.gasto)}</td><td>${fC(c.ult)}</td><td><button class="ojo" data-a="verC" data-v="${esc(c.n)}" aria-label="Ver cliente">${ic('ojo')}</button></td></tr>`).join('')||'<tr><td colspan="7" class="vacio">No hay clientes.</td></tr>'}</table></div></div>`;
 }
 
 function vCalendario(){
- const ds=Array.from({length:21},(_,i)=>mas(calIni,i));
+ const [y,m]=calMes.split('-').map(Number),n=new Date(y,m,0).getDate(),ds=Array.from({length:n},(_,i)=>`${y}-${p2(m)}-${p2(i+1)}`);
  const col={pend:'#F59E0B',conf:'#22C55E',entr:'#3B82F6',dev:'#94A3B8'};
- return `<div class="panel"><div class="cab"><h1>${ic('cal')}Calendario de Reservas</h1><div class="der"><button class="btn" data-a="cal" data-v="-7">‹</button><button class="btn" data-a="cal" data-v="0">Hoy</button><button class="btn" data-a="cal" data-v="7">›</button></div></div>
-  <div class="cal"><table><tr><th style="text-align:left;padding-left:12px">Producto</th>${ds.map(d=>`<th class="${d===HOY?'hoy':cerrado(d)?'fin':''}">${DIA[deI(d).getDay()]}<br>${deI(d).getDate()} ${MES[deI(d).getMonth()]}</th>`).join('')}</tr>
-  ${S.productos.filter(p=>p.tipo!=='otro').map(p=>{const rs=S.reservas.filter(r=>r.estado!=='canc'&&r.items.some(i=>i.pid===p.id));
-   return `<tr><td class="p"><div class="prod">${esc(p.n)}</div><div class="sub">Stock: ${p.stock}</div></td>${ds.map(d=>{const r=rs.find(r=>d>=r.ini&&d<=ocupa(r)[1]);if(!r)return '<td class="c"></td>';
-    const log=d>r.fin,ini=d===r.ini||d===ds[0],fin=d===ocupa(r)[1];
-    return `<td class="c"><div class="b${log?' log':''}${ini?' ini':''}${fin?' finb':''}" style="background:${col[r.estado]}" data-a="verR" data-n="${r.nro}" title="#${r.nro} ${esc(r.cliente)}">${ini&&!log?'#'+r.nro+' '+esc(r.cliente.split(' ')[0]):''}</div></td>`}).join('')}</tr>`}).join('')}</table></div>
-  <div class="ley"><span><i style="background:#F59E0B"></i>Pendiente</span><span><i style="background:#22C55E"></i>Confirmada</span><span><i style="background:#3B82F6"></i>Entregada</span><span><i style="background:#94A3B8"></i>Devuelta</span><span><i style="background:repeating-linear-gradient(45deg,#E2E8F0,#E2E8F0 3px,#fff 3px,#fff 6px)"></i>Tintorería y vuelta a su medida (2 días)</span></div></div>`;
+ const ps=S.productos.filter(p=>p.tipo!=='otro'&&(!qCal||norm(p.n).includes(norm(qCal))));
+ const anios=[y-1,y,y+1];
+ return `<div class="panel"><div class="cab"><h1>${ic('cal')}Calendario de Reservas</h1></div>
+  <div class="calbar"><select class="in c" data-cal="m">${MESL.map((t,i)=>`<option value="${i+1}"${i+1===m?' selected':''}>${t.toLowerCase()}</option>`).join('')}</select>
+   <select class="in c" data-cal="y">${anios.map(a=>`<option${a===y?' selected':''}>${a}</option>`).join('')}</select>
+   <button class="btn" data-a="mes" data-v="-1">‹</button><button class="btn" data-a="mes" data-v="0">Hoy</button><button class="btn" data-a="mes" data-v="1">›</button>
+   <button class="btn" data-a="bloquear">${ic('lock')}Bloquear producto</button>
+   <input class="buscar" id="qCal" placeholder="Buscar prenda…" value="${esc(qCal)}" style="max-width:260px;margin-left:auto"></div>
+  <div class="cal"><table><tr><th style="text-align:left;padding-left:12px">Producto</th>${ds.map(d=>`<th class="${d===HOY?'hoy':cerrado(d)?'fin':''}">${DIA[deI(d).getDay()]}<br>${deI(d).getDate()}</th>`).join('')}</tr>
+  ${ps.map(p=>{const rs=S.reservas.filter(r=>!['canc','cerr'].includes(r.estado)&&r.items.some(i=>i.pid===p.id)),bs=S.bloqueos.filter(b=>b.pid===p.id);
+   return `<tr><td class="p"><div class="prod">${esc(p.n)}</div><div class="sub">Stock: ${p.stock}</div></td>${ds.map(d=>{
+    const b=bs.find(b=>d>=b.desde&&d<=b.hasta);if(b){const ini=d===b.desde||d===ds[0],fin=d===b.hasta;return `<td class="c"><div class="b blo${ini?' ini':''}${fin?' finb':''}" title="Bloqueado: ${esc(b.motivo)}">${ini?'🔒 '+esc(b.motivo):''}</div></td>`}
+    const r=rs.find(r=>d>=ocupa(r)[0]&&d<=ocupa(r)[1]);if(!r)return `<td class="c${d===HOY?' hoy':''}"></td>`;
+    const [o0,o1]=ocupa(r),log=d<r.ini||d>r.fin,ini=d===o0||d===ds[0],fin=d===o1,lbl=d===r.ini||(!log&&d===ds[0]);
+    return `<td class="c"><div class="b${log?' log':''}${ini?' ini':''}${fin?' finb':''}${lbl?' lbl':''}" style="background:${col[r.estado]}" data-a="verR" data-n="${r.nro}" title="#${r.nro} ${esc(r.cliente)}${log?' · logística':''}">${lbl?'#'+r.nro+' '+esc(r.cliente.split(' ')[0]):''}</div></td>`}).join('')}</tr>`}).join('')}</table></div>
+  <div class="ley"><span>Estado:</span><span><i style="background:#F59E0B"></i>Pendiente</span><span><i style="background:#22C55E"></i>Confirmada</span><span><i style="background:#3B82F6"></i>Entregada</span><span><i style="background:#94A3B8"></i>Devuelta</span><span><i style="background:#475569"></i>Bloqueado</span>
+   <span><i style="background:repeating-linear-gradient(45deg,#E2E8F0,#E2E8F0 3px,#fff 3px,#fff 6px)"></i>Logística: ${S.cfg.prep}d prep + ${S.cfg.dev}d dev + ${S.cfg.acond}d acond</span></div></div>`;
+}
+
+function vPagos(){
+ const ps=S.reservas.flatMap(r=>r.pagos.map(p=>({...p,nro:r.nro,cliente:r.cliente}))).filter(p=>!qPg||norm(p.cliente+p.medio+p.c+'#'+p.nro).includes(norm(qPg))).sort((a,b)=>a.f<b.f?1:-1);
+ const porMedio=MEDIOS.map(m=>[m,ps.filter(p=>p.medio===m).reduce((s,p)=>s+p.m,0)]).filter(x=>x[1]);
+ return `<div class="panel"><div class="cab"><h1>${ic('pago')}Pagos</h1><div class="der"><button class="btn" data-a="expPg">${ic('bajar')}Exportar</button></div></div>
+  <div class="metricas"><div class="met"><div><span>Total cobrado</span><b>${plata(ps.reduce((s,p)=>s+p.m,0))}</b></div>${ic('plata')}</div>${porMedio.slice(0,2).map(([m,v])=>`<div class="met"><div><span>${m}</span><b>${plata(v)}</b></div>${ic('pago')}</div>`).join('')}</div>
+  <div class="filtros"><input class="buscar" id="qPg" placeholder="Buscar por cliente, medio o reserva…" value="${esc(qPg)}" style="max-width:420px"></div>
+  <div class="tabla"><table><tr><th>Fecha</th><th>Reserva</th><th>Cliente</th><th>Concepto</th><th>Medio</th><th>Monto</th><th>Factura en Dux</th></tr>
+  ${ps.map(p=>`<tr class="f" data-a="verR" data-n="${p.nro}"><td>${fC(p.f)}</td><td>#${p.nro}</td><td>${esc(p.cliente)}</td><td>${esc(p.c)}</td><td>${esc(p.medio)}</td><td class="nw"><b>${plata(p.m)}</b></td><td class="sub">${esc(p.fact)||'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="vacio">Todavía no hay pagos.</td></tr>'}</table></div></div>`;
+}
+
+function vContratos(){
+ const rs=S.reservas.filter(r=>r.estado!=='canc').sort((a,b)=>b.nro-a.nro);
+ return `<div class="panel"><div class="cab"><h1>${ic('doc')}Contratos</h1></div><p class="desc">Cada reserva genera su contrato. El cliente lo firma desde el celular; si no puede, se marca firmado en papel.</p>
+  <div class="tabla"><table><tr><th>#</th><th>Cliente</th><th>Generado</th><th>Firma</th><th>Enviado a</th><th>Acciones</th></tr>
+  ${rs.map(r=>`<tr><td>#${r.nro}</td><td><b>${esc(r.cliente)}</b></td><td>${fC(r.cre)}</td><td>${r.estado==='pend'?'<span class="pill" style="background:#6366F1">Pendiente de firma</span>':'<span class="pill" style="background:#22C55E">Firmado</span>'}</td>
+   <td class="sub">${esc(r.email||r.tel)}</td><td class="nw"><button class="btn s" data-a="verCont" data-n="${r.nro}">${ic('ojo')}Ver</button> <button class="btn s" data-a="toast" data-v="Se descargó el PDF del contrato #${r.nro}">PDF</button>
+   ${r.estado==='pend'?` <button class="btn s" data-a="waCont" data-n="${r.nro}">${ic('wa')}Enviar</button> <button class="btn s" data-a="firmar" data-n="${r.nro}">Firmado en papel</button>`:''}</td></tr>`).join('')}</table></div></div>`;
 }
 
 function vArreglos(){
- const n=s=>String(s).toLowerCase();
- const xs=S.arreglos.filter(a=>(fSas==='todos'||a.sastre===fSas)&&(!qA||n(a.cliente+a.nro+a.ref).includes(n(qA))));
+ const og=origenModo(),xs=S.arreglos.filter(a=>a.origen===og&&(fSas==='todos'||a.sastre===fSas)&&(!qA||norm(a.cliente+a.nro+a.ref).includes(norm(qA))));
  const cargas=S.sastres.map(s=>{const c=carga(s.id,HOY),cap=s.h*60;return `<div class="carga"><b>${esc(s.n)}</b><div class="sub"><span>Hoy: ${hm(c)} de ${s.h} h</span><span>${c>cap?'Se pasa':'Libre '+hm(cap-c)}</span></div><div class="barra"><i class="${c>cap?'lleno':''}" style="width:${Math.min(100,c/cap*100)}%"></i></div></div>`}).join('');
- return `<div class="panel"><div class="cab"><h1>${ic('arr')}Arreglos</h1><div class="der"><button class="btn p" data-a="nuevoA">${ic('mas')}Nuevo arreglo</button></div></div>
-  <p class="desc">Los arreglos se crean solos desde las reservas (con las medidas) y desde las ventas de Dux. La fecha y el sastre se calculan con los tiempos de cada arreglo.</p>
-  <div class="cargas">${cargas}</div>
-  <div class="filtros"><input class="buscar" id="qA" placeholder="Buscar por cliente, número o factura…" value="${esc(qA)}" style="max-width:380px">
+ return `<div class="panel"><div class="cab"><h1>${ic('arr')}Arreglos de ${modo==='alquiler'?'alquiler':'ventas'}</h1></div>
+  <p class="desc">${modo==='alquiler'?'Se crean solos cuando la reserva tiene medidas.':'Se crean desde las ventas de Dux que llevan arreglo.'} La fecha y el sastre se calculan con los tiempos de cada arreglo.</p>
+  <div class="sub" style="margin:-6px 0 8px">Carga de hoy del taller (alquiler y ventas juntos)</div><div class="cargas">${cargas}</div>
+  <div class="filtros"><input class="buscar" id="qA" placeholder="Buscar por cliente, número o ${modo==='alquiler'?'reserva':'factura'}…" value="${esc(qA)}" style="max-width:380px">
    <button class="chip${fSas==='todos'?' on':''}" data-a="fSas" data-v="todos">Todos</button>${S.sastres.map(s=>`<button class="chip${fSas===s.id?' on':''}" data-a="fSas" data-v="${s.id}">${esc(s.n)}</button>`).join('')}</div>
-  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>Origen</th><th>Sastre</th><th>Entrega</th><th>Tiempo</th><th></th><th>Acciones</th></tr>
-  ${EA.map(([k,t,c],i)=>{const ys=xs.filter(a=>a.estado===k).sort((a,b)=>a.entrega<b.entrega?-1:1),open=abiertos[k]!==false;
+  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>${modo==='alquiler'?'Reserva':'Factura'}</th><th>Sastre</th><th>Entrega</th><th>Tiempo</th><th></th><th>Acciones</th></tr>
+  ${EA.map(([k],i)=>{const ys=xs.filter(a=>a.estado===k).sort((a,b)=>a.entrega<b.entrega?-1:1),open=abiertos[k]!==false;
    return `<tr class="grupo"><td colspan="8"><button data-a="grupo" data-v="${k}">${open?'▾':'▸'} ${pillA(k)} <span class="sub">${ys.length}</span></button></td></tr>`+(open?ys.map(a=>`<tr class="f" data-a="verA" data-n="${a.nro}">
     <td><b>${esc(a.cliente)}</b><div class="sub">${a.nro}</div></td>
     <td>${a.prendas.map(p=>`<div class="sub" style="color:var(--texto)">${p.tareas.map(x=>esc(tar(x.id)?.n)+(x.med?' <b>'+esc(x.med)+'</b>':'')).join(' · ')}</div>`).join('')}</td>
-    <td><span class="tag ${a.origen==='Alquiler'?'azul':''}">${a.origen}</span><div class="sub">${esc(a.ref)}</div></td>
-    <td class="nw">${esc(sas(a.sastre).n)}</td>
-    <td>${atrasado(a)?`<span class="tag rojo">Atrasado · ${fD(a.entrega)}</span>`:a.entrega===HOY&&pendA(a)?'<span class="tag amar">Hoy</span>':fD(a.entrega)}</td>
-    <td>${hm(minA(a))}</td><td>${a.bolsa?'<span class="tag">Dejó bolsa</span>':''}${a.estado==='local'?' <span class="tag verde">Cliente avisado</span>':''}</td>
-    <td style="white-space:nowrap">${i<4?`<button class="sigbtn" data-a="avanzar" data-n="${a.nro}">${SIG[i]}</button> `:''}<button class="ojo" style="display:inline-grid;vertical-align:middle" data-a="verA" data-n="${a.nro}" aria-label="Ver arreglo">${ic('ojo')}</button></td></tr>`).join(''):'')}).join('')}</table></div></div>`;
+    <td class="sub">${esc(a.ref)}</td><td class="nw">${esc(sas(a.sastre).n)}</td>
+    <td class="nw">${atrasado(a)?`<span class="tag rojo">Atrasado · ${fD(a.entrega)}</span>`:a.entrega===HOY&&pendA(a)?'<span class="tag amar">Hoy</span>':fD(a.entrega)}</td>
+    <td class="nw">${hm(minA(a))}</td><td>${a.bolsa?'<span class="tag">Dejó bolsa</span>':''}${a.estado==='local'?' <span class="tag verde">Cliente avisado</span>':''}</td>
+    <td class="nw">${i<4?`<button class="sigbtn" data-a="avanzar" data-n="${a.nro}">${SIG[i]}</button> `:''}<button class="ojo" data-a="verA" data-n="${a.nro}" aria-label="Ver arreglo">${ic('ojo')}</button></td></tr>`).join(''):'')}).join('')}</table></div></div>`;
 }
 
 function vVentas(){
  const nuevas=S.ventas.filter(v=>v.estado==='nueva'),hechas=S.ventas.filter(v=>v.estado!=='nueva');
  return `<div class="panel"><div class="cab"><h1>${ic('ven')}Ventas de Dux</h1><div class="der"><button class="btn" data-a="sync">${ic('ref')}Buscar ventas nuevas</button></div></div>
   <p class="desc">Cada venta que se factura en Dux aparece acá sola. Solo hay que marcar si lleva arreglo.</p>
-  <div class="tabla"><table><tr><th>Factura</th><th>Hora</th><th>Cliente</th><th>Local</th><th>Artículos</th><th>Total</th><th>Acciones</th></tr>
-  ${nuevas.map(v=>`<tr><td>${v.nro}</td><td>${v.hora}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td class="prod">${v.items.map(esc).join('<br>')}</td><td>${plata(v.total)}</td>
-   <td style="white-space:nowrap"><button class="btn s p" data-a="llevaArr" data-v="${v.id}">Lleva arreglo</button> <button class="btn s" data-a="noLleva" data-v="${v.id}">No lleva</button></td></tr>`).join('')||'<tr><td colspan="7" class="vacio">No hay ventas nuevas.</td></tr>'}</table></div>
-  ${hechas.length?`<h3 style="color:var(--marino);margin:24px 0 10px;font-size:16px">Ya revisadas hoy</h3><div class="tabla"><table>${hechas.map(v=>`<tr${v.arreglo?` class="f" data-a="verA" data-n="${v.arreglo}"`:''}><td>${v.nro}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td>${v.arreglo?`<span class="tag azul">Arreglo ${v.arreglo}</span>`:'<span class="tag">No lleva arreglo</span>'}</td></tr>`).join('')}</table></div>`:''}</div>`;
+  <div class="tabla"><table><tr><th>Factura</th><th>Hora</th><th>Cliente</th><th>Local</th><th>Vendedor</th><th>Artículos</th><th>Total</th><th>Acciones</th></tr>
+  ${nuevas.map(v=>`<tr><td class="nw">${v.nro}</td><td>${v.hora}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td>${esc(v.vendedor)}</td><td class="prod">${v.items.map(esc).join('<br>')}</td><td class="nw">${plata(v.total)}</td>
+   <td class="nw"><button class="btn s p" data-a="llevaArr" data-v="${v.id}">Lleva arreglo</button> <button class="btn s" data-a="noLleva" data-v="${v.id}">No lleva</button></td></tr>`).join('')||'<tr><td colspan="8" class="vacio">No hay ventas nuevas.</td></tr>'}</table></div>
+  ${hechas.length?`<h3 class="t" style="margin-top:24px">Ya revisadas</h3><div class="tabla"><table>${hechas.map(v=>{const a=S.arreglos.find(x=>x.nro===v.arreglo);return `<tr${a?` class="f" data-a="verA" data-n="${a.nro}"`:''}><td class="nw">${v.nro}</td><td>${fC(v.fecha)}</td><td><b>${esc(v.cliente)}</b></td><td>${esc(v.local)}</td><td>${a?pillA(a.estado)+` <span class="sub">${a.nro}</span>`:'<span class="tag">No lleva arreglo</span>'}</td></tr>`}).join('')}</table></div>`:''}</div>`;
 }
 
 function vTiempos(){
- return `<div class="panel"><div class="cab"><h1>${ic('tie')}Tiempos y sastres</h1></div>
+ return `<div class="panel"><div class="cab"><h1>${ic('tie')}${modo==='alquiler'?'Tiempos y logística':'Tiempos y sastres'}</h1></div>
   <p class="desc">Se carga una sola vez. Con esto el sistema calcula solo cuánto tarda cada arreglo, a qué sastre mandarlo y para qué día.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-  <div><h3 style="color:var(--marino);font-size:16px">Minutos por arreglo</h3><table>${S.tareas.map(t=>`<tr><td>${esc(t.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${t.min}" data-cfg="t:${t.id}" style="width:80px"> min</td></tr>`).join('')}</table></div>
-  <div><h3 style="color:var(--marino);font-size:16px">Horas por día de cada sastre</h3><table>${S.sastres.map(s=>`<tr><td>${esc(s.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${s.h}" data-cfg="s:${s.id}" style="width:80px"> h</td></tr>`).join('')}</table>
-   <p class="sub" style="margin-top:14px">La entrega se pone el día anterior al retiro. Si ese día los sastres están llenos, pasa al día anterior con lugar. Domingos y feriados no se cuentan.</p></div></div></div>`;
+  <div><h3 class="t">Minutos por arreglo</h3><table>${S.tareas.map(t=>`<tr><td>${esc(t.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${t.min}" data-cfg="t:${t.id}" style="width:80px"> min</td></tr>`).join('')}</table></div>
+  <div><h3 class="t">Horas por día de cada sastre</h3><table>${S.sastres.map(s=>`<tr><td>${esc(s.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${s.h}" data-cfg="s:${s.id}" style="width:80px"> h</td></tr>`).join('')}</table>
+   ${modo==='alquiler'?`<h3 class="t" style="margin-top:20px">Logística de alquiler</h3><table>
+    <tr><td>Días de preparación antes del retiro</td><td style="width:140px"><input class="in" type="number" min="0" value="${S.cfg.prep}" data-cfg="c:prep" style="width:80px"> d</td></tr>
+    <tr><td>Días para la devolución</td><td><input class="in" type="number" min="0" value="${S.cfg.dev}" data-cfg="c:dev" style="width:80px"> d</td></tr>
+    <tr><td>Días de acondicionamiento (tintorería y volver a su medida)</td><td><input class="in" type="number" min="0" value="${S.cfg.acond}" data-cfg="c:acond" style="width:80px"> d</td></tr></table>`:''}
+   <p class="sub" style="margin-top:14px">La entrega del arreglo se pone el día anterior al retiro. Si ese día los sastres están llenos, pasa al día anterior con lugar. Domingos y feriados no se cuentan.</p></div></div></div>`;
 }
 
 // ---------- ventanas ----------
 const cerrar=()=>{$('#modal').innerHTML='';render()};
+const abrir=h=>{$('#modal').innerHTML=`<div class="fondo" data-a="fondo">${h}</div>`};
 function verR(nro){
- const r=S.reservas.find(r=>r.nro==nro),a=S.arreglos.find(x=>x.nro===r.arreglo),t=total(r);
+ const r=S.reservas.find(r=>r.nro==nro),a=S.arreglos.find(x=>x.nro===r.arreglo),t=total(r),dn=danos(r),activa=!['canc','cerr','dev'].includes(r.estado);
  const accion={pend:['firmar','Marcar firmada (confirmar)'],conf:['entregar','Marcar entregado'],entr:['devolver','Marcar devuelto']}[r.estado];
- $('#modal').innerHTML=`<div class="fondo" data-a="fondo"><div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
+ abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
   <div class="mt"><h3>Reserva #${r.nro}</h3>${pillR(r.estado)}</div>
   ${accion?`<button class="btn p ancho" data-a="${accion[0]}" data-n="${r.nro}">${ic('camion')}${accion[1]}</button>`:''}
   <div class="kv" style="margin-top:16px"><div><span>Total</span><b>${plata(t)}</b></div><div><span>Días</span><b>${dias(r.ini,r.fin)+1}</b></div>
-   <div><span>Inicio (retira)</span><b>${fL(r.ini)}</b></div><div><span>Fin (devuelve)</span><b>${fL(r.fin)}</b></div>
-   <div><span>Cliente</span><b>${esc(r.cliente)}</b></div><div><span>Teléfono</span><b>${esc(r.tel)||'—'}</b></div>
-   ${r.email?`<div><span>Email</span><b>${esc(r.email)}</b></div>`:''}${r.evento?`<div><span>Evento</span><b>${esc(r.evento)}</b></div>`:''}</div>
-  <div class="sec"><h4>Productos (${r.items.length})<span class="der"><button class="btn s" data-a="toast" data-v="Se imprimió el ticket">${ic('imp')}Ticket</button>${a?`<button class="btn s" data-a="pompas" data-n="${a.nro}">${ic('imp')}Imprimir pompas</button>`:''}</span></h4>
-   ${r.items.map(i=>`<div class="linea"><div><div class="prod">${esc(prod(i.pid).n)}</div><div class="sub">${i.ctd} × ${plata(prod(i.pid).precio)}</div></div><b>${plata(prod(i.pid).precio*i.ctd)}</b></div>`).join('')}</div>
+   <div><span>Inicio (retira)</span><b>${fL(r.ini)}</b></div><div><span>Fin (devuelve)</span><b>${fL(r.fin)}</b></div></div>
+  ${activa?`<div class="fila"><input class="in c" type="date" id="nuevoFin" value="${r.fin}"><button class="btn s" data-a="extender" data-n="${r.nro}">${ic('cal')}Extender fechas</button></div>`:''}
+  <div class="sec"><h4>Productos (${r.items.length})<span class="der"><button class="btn s" data-a="ticket" data-n="${r.nro}">${ic('imp')}Ticket</button>${a?`<button class="btn s" data-a="pompas" data-n="${a.nro}">${ic('imp')}Imprimir pompas</button>`:''}</span></h4>
+   ${r.items.map(i=>`<div class="linea"><div><div class="prod">${esc(prod(i.pid).n)}</div><div class="sub">${i.ctd} × ${plata(prod(i.pid).precio)}</div></div><b>${plata(prod(i.pid).precio*i.ctd)}</b></div>`).join('')}
+   ${r.adic.map(c=>`<div class="linea"><div>${esc(c.c)} <span class="sub">cargo adicional</span></div><b>${plata(c.m)}</b></div>`).join('')}
+   ${activa?`<div class="fila"><select class="in c" id="agP" style="flex:1"><option value="">Agregar producto…</option>${S.productos.map(p=>`<option value="${p.id}">${esc(p.n)} · ${plata(p.precio)}</option>`).join('')}</select><button class="btn s" data-a="agregarP" data-n="${r.nro}">${ic('mas')}Agregar</button></div>`:''}</div>
+  <div class="sec"><h4>Cliente</h4><div class="kv"><div><span>Nombre</span><b>${esc(r.cliente)}</b></div><div><span>Teléfono</span><b>${esc(r.tel)||'—'}</b></div>${r.email?`<div><span>Email</span><b>${esc(r.email)}</b></div>`:''}${r.dni?`<div><span>DNI</span><b>${esc(r.dni)}</b></div>`:''}${r.evento?`<div><span>Evento</span><b>${esc(r.evento)}</b></div>`:''}${r.lugar?`<div><span>Lugar de uso</span><b>${esc(r.lugar)}</b></div>`:''}${r.vendedor?`<div><span>Vendedor/a</span><b>${esc(r.vendedor)}</b></div>`:''}</div>
+   <label style="font-weight:600;font-size:13px">Notas<textarea class="in" id="notasR" rows="2" style="margin-top:5px">${esc(r.notas)}</textarea></label><div class="fila" style="margin-top:6px"><button class="btn s" data-a="guardarNotas" data-n="${r.nro}">Guardar notas</button></div></div>
   <div class="sec"><h4>${ic('arr')}Arreglos${a?`<span class="der">${pillA(a.estado)}</span>`:''}</h4>
    ${a?`<div class="linea" style="display:block">${a.prendas.map(p=>`<div class="prod" style="font-size:12px">${esc(p.art)}</div><div>${p.tareas.map(x=>esc(tar(x.id)?.n)+(x.med?' <b>'+esc(x.med)+'</b>':'')).join(' · ')}</div>`).join('')}
     <div class="sub" style="margin-top:6px">${esc(sas(a.sastre).n)} · listo para el ${fD(a.entrega)} · ${hm(minA(a))}</div></div><button class="btn s" data-a="verA" data-n="${a.nro}">Ver arreglo ${a.nro}</button>`
    :`<p class="sub" style="margin:0">Esta reserva no lleva arreglos (no se cargaron medidas).</p>`}</div>
   <div class="sec"><h4>${ic('pago')}Pagos y Cobros</h4><div class="pagos">
-   <div class="pago${r.pagado?' ok':''}"><div class="t"><span>Alquiler</span>${r.pagado?'<span class="pill" style="background:var(--marino)">Pagado</span>':'<span class="tag">Pendiente</span>'}</div><b>${plata(t)}</b>${r.pagado?'':`<button class="btn s p" style="margin-top:8px" data-a="cobrar" data-n="${r.nro}">Cobrar y facturar en Dux</button>`}</div>
-   <div class="pago${r.deposito?' ok':''}"><div class="t"><span>Depósito</span>${r.deposito?'<span class="pill" style="background:var(--marino)">Cobrado</span>':'<span class="tag">Pendiente</span>'}</div><b>${plata(t)}</b>${r.deposito?'':`<button class="btn s" style="margin-top:8px" data-a="deposito" data-n="${r.nro}">Cobrar depósito</button>`}</div></div></div>
-  <div class="pies">${r.estado!=='canc'&&r.estado!=='dev'?`<button class="btn rojo" data-a="cancelarR" data-n="${r.nro}">Cancelar reserva</button>`:''}<button class="btn" data-a="cerrar">Cerrar</button></div></div></div>`;
+   <div class="pago${r.pagado?' ok':''}"><div class="t"><span>Alquiler</span>${r.pagado?'<span class="pill" style="background:var(--marino)">Pagado</span>':'<span class="tag">Pendiente</span>'}</div><b>${plata(t)}</b>
+    ${r.pagado?`<div class="sub">${esc(r.pagos.find(p=>p.c==='Alquiler')?.medio||'')} · ${esc(r.pagos.find(p=>p.c==='Alquiler')?.fact||'')}</div>`:`<div class="fila" style="margin-top:8px"><select class="in c" id="medioA">${MEDIOS.map(m=>`<option>${m}</option>`).join('')}</select><button class="btn s p" data-a="cobrar" data-n="${r.nro}">Cobrar y facturar en Dux</button></div>`}</div>
+   <div class="pago${r.deposito?' ok':''}"><div class="t"><span>Depósito</span>${r.liquidado?'<span class="tag">Liquidado</span>':r.deposito?'<span class="pill" style="background:var(--marino)">Cobrado</span>':'<span class="tag">Pendiente</span>'}</div><b>${plata(t)}</b>
+    ${dn?`<div class="sub" style="color:#B91C1C">Daños: ${plata(dn)}</div>`:''}${!r.deposito?`<div class="fila" style="margin-top:8px"><select class="in c" id="medioD">${MEDIOS.map(m=>`<option>${m}</option>`).join('')}</select><button class="btn s" data-a="deposito" data-n="${r.nro}">Cobrar depósito</button></div>`:''}</div></div>
+   ${r.deposito&&!r.liquidado?`<div class="fila" style="margin-top:10px"><input class="in c" type="number" id="danoM" placeholder="Monto del daño" style="width:160px"><input class="in c" id="danoC" placeholder="Qué se dañó" style="flex:1"><button class="btn s" data-a="dano" data-n="${r.nro}">${ic('alerta')}Daño</button><button class="btn s p" data-a="liquidar" data-n="${r.nro}">${ic('calc')}Liquidar</button></div>`:''}
+   <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--marino);font-weight:500">Historial de pagos (${r.pagos.length})</summary><ul class="hist" style="margin-top:8px">${r.pagos.map(p=>`<li><time>${fC(p.f)}</time>${esc(p.c)} · ${esc(p.medio)} · <b>${plata(p.m)}</b>${p.fact?' · '+esc(p.fact):''}</li>`).join('')||'<li>Sin pagos.</li>'}</ul></details></div>
+  <div class="sec"><h4>${ic('doc')}Contrato<span class="der">${r.estado==='pend'?'<span class="pill" style="background:#6366F1">Pendiente de firma</span>':'<span class="pill" style="background:#22C55E">Firmado</span>'}</span></h4>
+   <div class="aviso gris" style="margin:0 0 10px">Destinatarios: ${esc(r.email||r.tel||'—')} <b>Principal</b></div>
+   <div class="fila"><button class="btn s" data-a="verCont" data-n="${r.nro}">${ic('ojo')}Ver</button><button class="btn s" data-a="toast" data-v="Se descargó el PDF del contrato">${ic('bajar')}PDF</button><button class="btn s" data-a="toast" data-v="Se imprimió el contrato">${ic('imp')}Contrato</button>${r.estado==='pend'?`<button class="btn s" data-a="waCont" data-n="${r.nro}">${ic('wa')}Enviar por WhatsApp</button>`:''}</div>
+   ${activa?`<div class="aviso gris">Acciones manuales (usar solo si el cliente no puede firmar digitalmente)<div class="fila" style="margin-top:6px">${r.estado==='pend'?`<button class="btn s" data-a="firmar" data-n="${r.nro}">Firmado en papel</button>`:''}<button class="btn s" data-a="cerrarRes" data-n="${r.nro}">Cerrar reserva</button></div></div>`:''}
+   <div class="sub" style="margin-top:8px">Generado el ${fL(r.cre)}</div></div>
+  <div class="sec"><h4>${ic('lock')}Días extra / Bloqueos</h4>
+   <p class="sub" style="margin:0 0 8px">${r.extra?`La prenda queda bloqueada ${r.extra} día${r.extra>1?'s':''} más después de la devolución.`:'No hay días extra cargados.'}</p>
+   ${activa?`<div class="fila"><input class="in c" type="number" min="1" id="extraD" value="1" style="width:90px"><button class="btn s" data-a="extra" data-n="${r.nro}">${ic('mas')}Agregar días extra</button></div>`:''}</div>
+  <div class="pies">${activa?`<button class="btn rojo" data-a="cancelarR" data-n="${r.nro}">Cancelar reserva</button>`:''}<button class="btn" data-a="cerrar">Cerrar</button></div></div>`);
 }
+function verCont(nro){const r=S.reservas.find(r=>r.nro==nro);
+ abrir(`<div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>Contrato · Reserva #${r.nro}</h3></div>
+  <div class="contrato"><b>CONTRATO DE ALQUILER DE PRENDAS</b><br><br>Entre <b>Otto Su Misura</b> y <b>${esc(r.cliente)}</b>${r.dni?' (DNI '+esc(r.dni)+')':''}, se acuerda el alquiler de:<br>
+  ${r.items.map(i=>'· '+esc(prod(i.pid).n)+' × '+i.ctd).join('<br>')}<br><br>Retira el <b>${fL(r.ini)}</b> y devuelve el <b>${fL(r.fin)}</b>. Total: <b>${plata(total(r))}</b>. Depósito en garantía: <b>${plata(total(r))}</b>, que se devuelve al entregar las prendas en el mismo estado, descontando daños si los hubiera.<br><br>
+  Las prendas se ajustan a la medida del cliente y se vuelven a su medida original al devolverlas.<br><br>Firma del cliente: ${r.estado==='pend'?'<i>pendiente</i>':'<b>firmado</b>'}</div>
+  <div class="pies"><button class="btn" data-a="verR" data-n="${r.nro}">Volver a la reserva</button></div></div>`)}
 
 let N=null;
-function nueva(){N={ini:H(7),fin:H(10),items:[],pid:'',ctd:1,cliente:'',email:'',tel:'',dni:'',evento:'',manga:'',cintura:'',largo:'',otros:'',vendedor:'',notas:''};renderNueva()}
+function nueva(){N={ini:H(7),fin:H(10),items:[],adic:[],pid:'',ctd:1,cliente:'',email:'',tel:'',dni:'',cuil:'',evento:'',lugar:'',manga:'',cintura:'',largo:'',otros:'',vendedor:'',notas:'',log:true};renderNueva()}
 function renderNueva(){
- const f=(k,l,ph,tipo)=>`<label>${l}<input class="in" data-n="${k}" type="${tipo||'text'}" value="${esc(N[k])}" placeholder="${ph||''}"></label>`;
- $('#modal').innerHTML=`<div class="fondo" data-a="fondo"><div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
+ const f=(k,l,ph,tipo)=>`<label>${l}<input class="in" data-n="${k}" type="${tipo||'text'}" value="${esc(N[k])}" placeholder="${ph||''}"${k==='cliente'?' list="dlc" autocomplete="off"':''}></label>`;
+ abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
   <div class="mt"><h3>Crear nueva reserva</h3></div>
   <div class="campos">${f('ini','Fecha inicio (retira) *','','date')}${f('fin','Fecha fin (devuelve) *','','date')}
-   <label class="ancho">Agregar productos *<div style="display:flex;gap:8px;margin-top:5px"><select class="in" data-n="pid"><option value="">Buscar producto…</option>${S.productos.map(p=>`<option value="${p.id}"${N.pid===p.id?' selected':''}>${esc(p.n)} · ${plata(p.precio)}</option>`).join('')}</select>
-    <input class="in" type="number" min="1" data-n="ctd" value="${N.ctd}" style="width:80px"><button class="btn" data-a="addItem">${ic('mas')}</button></div></label>
+   <label class="ancho">Agregar productos *<div style="display:flex;gap:8px;margin-top:5px"><select class="in" data-n="pid"><option value="">Buscar producto…</option>${S.productos.filter(p=>p.activo).map(p=>`<option value="${p.id}"${N.pid===p.id?' selected':''}>${esc(p.n)} · ${plata(p.precio)}</option>`).join('')}</select>
+    <input class="in" type="number" min="1" data-n="ctd" value="${N.ctd}" style="width:80px"><button class="btn" data-a="addItem" aria-label="Agregar producto">${ic('mas')}</button></div></label>
    <div class="ancho" id="items"></div>
-   ${f('cliente','Cliente *','Nombre y apellido')}${f('tel','Teléfono','341…')}${f('email','Email')}${f('dni','DNI Cliente')}${f('evento','Evento','Casamiento, egresados…')}${f('vendedor','Vendedor/a')}
-   <div class="subt">Medidas para el taller (si dejás todo vacío, no lleva arreglo)</div>
+   <div class="ancho linea" style="display:block"><div class="fila" style="justify-content:space-between"><b style="color:var(--marino)">Cargos adicionales</b><div class="fila"><input class="in c" id="adC" placeholder="Concepto (ej. envío)"><input class="in c" id="adM" type="number" placeholder="Monto" style="width:120px"><button class="btn s" data-a="addCargo">${ic('mas')}Agregar</button></div></div><div id="cargos"></div></div>
+   <div class="subt">Cliente</div>
+   ${f('cliente','Cliente *','Buscar cliente por nombre…')}${f('tel','Teléfono','341…')}${f('email','Email')}${f('dni','DNI Cliente')}
+   <div class="subt">Datos adicionales</div>
+   ${f('evento','Evento','Casamiento, egresados…')}${f('lugar','Lugar de uso','Salón, ciudad…')}${f('cuil','CUIL/CUIT')}${f('vendedor','Vendedor/a')}
+   <div class="subt">Medidas para el taller <span class="sub" style="font-weight:400">(si dejás todo vacío, no lleva arreglo)</span></div>
    ${f('manga','Largo Manga','-1,5 cm')}${f('cintura','Cintura Pant','+2 cm')}${f('largo','Largo Pant (ruedo)','-3 cm')}${f('otros','Otros','entallar saco…')}
+   <div class="ancho toggle"><div><b>Aplicar logística</b><div class="sub">Bloquear ${S.cfg.prep} días de preparación antes y ${S.cfg.dev+S.cfg.acond} de devolución y acondicionamiento después</div></div><input type="checkbox" class="sw" data-n="log"${N.log?' checked':''}></div>
    <label class="ancho">Notas<input class="in" data-n="notas" value="${esc(N.notas)}"></label></div>
+  <datalist id="dlc">${clientes().map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist>
   <div id="prev"></div>
-  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="crearR">Crear reserva</button></div></div></div>`;
+  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="crearR">Crear reserva</button></div></div>`);
  renderPrev();
 }
 function renderPrev(){
- $('#items').innerHTML=N.items.map((i,k)=>{const l=N.ini&&N.fin?libres(i.pid,N.ini,N.fin):9;return `<div class="linea"><div><div class="prod">${esc(prod(i.pid).n)}</div><div class="sub">${i.ctd} × ${plata(prod(i.pid).precio)} · ${l>=i.ctd?'<span style="color:#16A34A">Disponible</span>':'<span style="color:#DC2626">Sin stock en esas fechas</span>'}</div></div><button class="btn s" data-a="quitarItem" data-v="${k}">Quitar</button></div>`}).join('');
+ $('#items').innerHTML=N.items.map((i,k)=>{const l=N.ini&&N.fin?libres(i.pid,N.ini,N.fin,null,N.log):9;return `<div class="linea"><div><div class="prod">${esc(prod(i.pid).n)}</div><div class="sub">${i.ctd} × ${plata(prod(i.pid).precio)} · ${l>=i.ctd?'<span style="color:#16A34A">Disponible</span>':'<span style="color:#DC2626">Sin stock en esas fechas</span>'}</div></div><button class="btn s" data-a="quitarItem" data-v="${k}">Quitar</button></div>`}).join('');
+ $('#cargos').innerHTML=N.adic.map((c,k)=>`<div class="linea" style="margin:8px 0 0"><span>${esc(c.c)}</span><span class="fila"><b>${plata(c.m)}</b><button class="btn s" data-a="quitarCargo" data-v="${k}">Quitar</button></span></div>`).join('');
  const ps=prendasDe(N.items,N),mins=ps.reduce((s,p)=>s+p.tareas.reduce((x,t)=>x+tar(t.id).min,0),0);
  let h='';
- if(N.items.length&&N.ini)h+=`<div class="aviso" style="background:#F8FAFC;border:1px solid var(--borde)">Total: <b>${plata(N.items.reduce((s,i)=>s+prod(i.pid).precio*i.ctd,0))}</b> · ${N.fin?dias(N.ini,N.fin)+1+' días':''}</div>`;
+ if(N.items.length&&N.ini)h+=`<div class="aviso gris">Total: <b>${plata(N.items.reduce((s,i)=>s+prod(i.pid).precio*i.ctd,0)+N.adic.reduce((s,c)=>s+c.m,0))}</b> · ${N.fin?dias(N.ini,N.fin)+1+' días':''}</div>`;
  if(ps.length){const s=sugerir(N.ini,mins);
   h+=`<div class="auto"><b>Arreglo automático</b><div style="margin-top:6px">${ps.map(p=>`<div><span class="prod" style="font-size:12px">${esc(p.art)}:</span> ${p.tareas.map(t=>esc(tar(t.id).n)+' <b>'+esc(t.med)+'</b>').join(' · ')}</div>`).join('')}</div>
    <div class="sub" style="margin-top:6px;color:#1E3A8A">Tiempo: <b>${hm(mins)}</b> · Sastre: <b>${esc(sas(s.sastre).n)}</b> · Listo para el <b>${fD(s.fecha)}</b>${s.movida?' (se adelantó porque el día anterior al retiro está lleno)':''}</div>
@@ -433,8 +593,8 @@ function renderPrev(){
 let A=null;
 function verA(nro){A=JSON.parse(JSON.stringify(S.arreglos.find(a=>a.nro===nro)));renderA()}
 function renderA(){
- const a=A,i=EA.findIndex(e=>e[0]===a.estado);
- $('#modal').innerHTML=`<div class="fondo" data-a="fondo"><div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
+ const a=A;
+ abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
   <div class="mt"><h3>${esc(a.cliente)}</h3>${pillA(a.estado)}<span class="sub">${a.nro} · ${a.origen} ${esc(a.ref)}</span></div>
   <div class="estados">${EA.map(([k,t,c])=>`<button class="${a.estado===k?'on':''}" style="${a.estado===k?`background:${c};border-color:${c}`:''}" data-a="setE" data-v="${k}"><i style="background:${a.estado===k?'#fff':c}"></i>${t}</button>`).join('')}</div>
   ${a.estado==='local'?`<div class="aviso verde" style="margin:-4px 0 14px">Volvió al local. Lucía le avisa al cliente por WhatsApp que ya puede retirarlo. <button class="btn s verde" data-a="wa">${ic('wa')}Avisar de nuevo</button></div>`:''}
@@ -446,29 +606,48 @@ function renderA(){
   <div class="sec"><h4>Qué hay que hacer<span class="der sub">Tiempo total: <b style="color:var(--texto)">${hm(minA(a))}</b></span></h4>
    ${a.prendas.map((p,k)=>`<div class="linea" style="display:block"><div class="prod">${esc(p.art)}</div><div class="tareas">${S.tareas.map(t=>{const x=p.tareas.find(y=>y.id===t.id);return `<button class="tarea${x?' on':''}" data-a="togT" data-k="${k}" data-v="${t.id}">${esc(t.n)}${x&&x.med?' '+esc(x.med):''}<small>${t.min}′</small></button>`}).join('')}</div></div>`).join('')}</div>
   <div class="sec"><h4>Historial</h4><ul class="hist">${a.hist.map(h=>`<li><time>${h.f}</time>${esc(h.t)}</li>`).join('')}</ul></div>
-  <div class="pies"><button class="btn" data-a="pompas" data-n="${a.nro}">${ic('imp')}Imprimir pompas</button><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="guardarA">Guardar</button></div></div></div>`;
+  <div class="pies"><button class="btn" data-a="pompas" data-n="${a.nro}">${ic('imp')}Imprimir pompas</button><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="guardarA">Guardar</button></div></div>`);
 }
 
 let V=null;
 function llevaArr(id){const v=S.ventas.find(x=>x.id===id);V={v,para:H(4),prendas:v.items.map(n=>({art:n.replace(/^\d+ × /,''),tareas:[]}))};renderV()}
 function renderV(){
  const mins=V.prendas.reduce((s,p)=>s+p.tareas.reduce((x,t)=>x+tar(t.id).min,0),0),s=sugerir(V.para,mins);
- $('#modal').innerHTML=`<div class="fondo" data-a="fondo"><div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
+ abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
   <div class="mt"><h3>${esc(V.v.cliente)}</h3><span class="sub">${V.v.nro} · ${esc(V.v.local)}</span></div>
   <div class="campos"><label>Lo necesita para<input class="in" type="date" data-vv="para" value="${V.para}"></label></div>
   <div class="sec"><h4>Tocá los arreglos de cada prenda</h4>${V.prendas.map((p,k)=>`<div class="linea" style="display:block"><div class="prod">${esc(p.art)}</div><div class="tareas">${S.tareas.map(t=>`<button class="tarea${p.tareas.some(x=>x.id===t.id)?' on':''}" data-a="togV" data-k="${k}" data-v="${t.id}">${esc(t.n)}<small>${t.min}′</small></button>`).join('')}</div></div>`).join('')}</div>
   ${mins?`<div class="auto"><b>Arreglo automático</b><div class="sub" style="color:#1E3A8A">Tiempo: <b>${hm(mins)}</b> · Sastre: <b>${esc(sas(s.sastre).n)}</b> · Listo para el <b>${fD(s.fecha)}</b></div></div>`:''}
-  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="crearV">Crear arreglo e imprimir pompas</button></div></div></div>`;
+  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="crearV">Crear arreglo e imprimir pompas</button></div></div>`);
 }
+function editP(id){const p=id?prod(id):{id:'',n:'',precio:'',stock:1,tipo:'ambo',min:1,max:15};
+ abrir(`<div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>${id?'Editar producto':'Nuevo producto'}</h3></div>
+  <div class="campos"><label class="ancho">Nombre<input class="in" id="pN" value="${esc(p.n)}" placeholder="AMBO SLIM - AZUL / 50"></label><label>Precio<input class="in" id="pPr" type="number" value="${p.precio}"></label><label>Stock<input class="in" id="pSt" type="number" min="0" value="${p.stock}"></label>
+   <label>Tipo<select class="in" id="pTi">${[['ambo','Ambo / traje (saco y pantalón)'],['saco','Saco'],['camisa','Camisa'],['otro','Accesorio']].map(([k,t])=>`<option value="${k}"${p.tipo===k?' selected':''}>${t}</option>`).join('')}</select></label>
+   <label>Días mín - máx<div class="fila" style="margin-top:5px"><input class="in c" id="pMin" type="number" value="${p.min}" style="width:70px"> - <input class="in c" id="pMax" type="number" value="${p.max}" style="width:70px"></div></label></div>
+  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="guardarP" data-v="${p.id}">Guardar</button></div></div>`)}
+function verC(n){const k=norm(n),rs=S.reservas.filter(r=>norm(r.cliente)===k),vs=S.ventas.filter(v=>norm(v.cliente)===k),as=S.arreglos.filter(a=>norm(a.cliente)===k),c=clientes().find(c=>norm(c.n)===k);
+ abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>${esc(c.n)}</h3></div>
+  <div class="kv"><div><span>Teléfono</span><b>${esc(c.tel)||'—'}</b></div><div><span>Email</span><b>${esc(c.email)||'—'}</b></div><div><span>Total</span><b>${plata(c.gasto)}</b></div><div><span>Última vez</span><b>${fL(c.ult)}</b></div></div>
+  ${rs.length?`<div class="sec"><h4>${ic('res')}Reservas</h4>${rs.map(r=>`<div class="linea" style="cursor:pointer" data-a="verR" data-n="${r.nro}"><span>#${r.nro} · ${fM(r.ini)} al ${fM(r.fin)}</span>${pillR(r.estado)}</div>`).join('')}</div>`:''}
+  ${vs.length?`<div class="sec"><h4>${ic('ven')}Compras</h4>${vs.map(v=>`<div class="linea"><span>${v.nro} · ${fC(v.fecha)}</span><b>${plata(v.total)}</b></div>`).join('')}</div>`:''}
+  ${as.length?`<div class="sec"><h4>${ic('arr')}Arreglos</h4>${as.map(a=>`<div class="linea" style="cursor:pointer" data-a="verA" data-n="${a.nro}"><span>${a.nro} · ${a.origen}</span>${pillA(a.estado)}</div>`).join('')}</div>`:''}</div>`)}
+function bloquear(){abrir(`<div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>Bloquear producto</h3></div>
+  <div class="campos"><label class="ancho">Producto<select class="in" id="bP">${S.productos.filter(p=>p.tipo!=='otro').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</select></label>
+   <label>Desde<input class="in" type="date" id="bD" value="${HOY}"></label><label>Hasta<input class="in" type="date" id="bH" value="${H(3)}"></label>
+   <label class="ancho">Motivo<input class="in" id="bM" placeholder="Tintorería, arreglo, sesión de fotos…"></label></div>
+  <div class="pies"><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" data-a="guardarBloq">Bloquear</button></div></div>`)}
 
 // ---------- pompas ----------
 function pompasHTML(a){return a.prendas.map((p,k)=>`<div class="pompa"><div class="g">${a.nro}</div><h2>${esc(a.cliente)}</h2><div>${esc(a.tel)}</div>
  <div style="margin-top:6px;font-weight:700">${esc(p.art)}</div><ul>${p.tareas.map(t=>`<li>${esc(tar(t.id)?.n)}${t.med?' <b>'+esc(t.med)+'</b>':''}</li>`).join('')}</ul>
  <div>Sastre: <b>${esc(sas(a.sastre).n)}</b></div><div>Listo para: <b>${fD(a.entrega)}</b></div><div>${a.origen} ${esc(a.ref)}${a.bolsa?' · DEJÓ BOLSA':''}</div><div style="margin-top:4px">Prenda ${k+1} de ${a.prendas.length}</div></div>`).join('')}
 function pompas(a){
- $('#modal').innerHTML=`<div class="fondo" data-a="fondo"><div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>Pompas para la comandera</h3><span class="sub">${a.prendas.length} pompa${a.prendas.length>1?'s':''}, una por prenda</span></div>
-  <div class="prev">${pompasHTML(a)}</div><div class="pies"><button class="btn" data-a="cerrar">Cerrar</button><button class="btn p" data-a="imprimir" data-n="${a.nro}">${ic('imp')}Imprimir</button></div></div></div>`;
+ abrir(`<div class="modal"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button><div class="mt"><h3>Pompas para la comandera</h3><span class="sub">${a.prendas.length} pompa${a.prendas.length>1?'s':''}, una por prenda</span></div>
+  <div class="prev">${pompasHTML(a)}</div><div class="pies"><button class="btn" data-a="cerrar">Cerrar</button><button class="btn p" data-a="imprimir" data-n="${a.nro}">${ic('imp')}Imprimir</button></div></div>`);
 }
+function ticketHTML(r){return `<div class="pompa"><div class="g">#${r.nro}</div><h2>${esc(r.cliente)}</h2><div>${esc(r.tel)}</div><div style="margin-top:6px">Retira: <b>${fL(r.ini)}</b><br>Devuelve: <b>${fL(r.fin)}</b></div>
+ <ul>${r.items.map(i=>`<li>${esc(prod(i.pid).n)} × ${i.ctd}</li>`).join('')}</ul><div>Total: <b>${plata(total(r))}</b> · ${r.pagado?'PAGADO':'A COBRAR'}</div></div>`}
 
 // ---------- acciones ----------
 let tt;const toast=m=>{clearTimeout(tt);document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);tt=setTimeout(()=>d.remove(),3200)};
@@ -478,40 +657,67 @@ function crearArreglo(origen,ref,cliente,tel,prendas,retiro){
  anotar(a,origen==='Alquiler'?'Se creó solo desde la reserva '+ref:'Llegó de Dux con la factura '+ref);anotar(a,'Se imprimieron '+prendas.length+' pompa'+(prendas.length>1?'s':''));
  S.arreglos.push(a);return a;
 }
+const res=n=>S.reservas.find(r=>r.nro==n);
+const factura=()=>'FC B 0003-000'+(12100+Math.floor(Math.random()*800));
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,v=b.dataset.v,n=b.dataset.n;
- if(a==='fondo'){if(e.target===b)cerrar();return}
+ if(a==='fondo'){if(e.target===b){A=N=V=null;cerrar()}return}
  e.preventDefault();e.stopPropagation();
  switch(a){
+  case 'modo':modo=v;vista='dash';fSas='todos';qA='';render();break;
   case 'vista':vista=v;render();break;
   case 'reiniciar':if(confirm('¿Volver a los datos de ejemplo?')){S=semilla();guardar();render()}break;
   case 'toast':toast(v);break;
   case 'tabR':tabR=v;render();break;
-  case 'cal':calIni=v==='0'?H(-3):mas(calIni,+v);render();break;
+  case 'tabP':tabP=v;render();break;
+  case 'mes':{if(v==='0')calMes=HOY.slice(0,7);else{const[y,m]=calMes.split('-').map(Number),d=new Date(y,m-1+(+v),1);calMes=d.getFullYear()+'-'+p2(d.getMonth()+1)}render();break}
   case 'fSas':fSas=v;render();break;
   case 'grupo':abiertos[v]=abiertos[v]===false;render();break;
-  case 'verR':verR(n);break;
-  case 'cerrar':A=null;N=null;V=null;cerrar();break;
-  case 'firmar':case 'entregar':case 'devolver':{const r=S.reservas.find(r=>r.nro==n);r.estado={firmar:'conf',entregar:'entr',devolver:'dev'}[a];guardar();verR(n);render();toast('Reserva #'+n+': '+ER[r.estado][0]);break}
-  case 'cobrar':{const r=S.reservas.find(r=>r.nro==n);if(!confirm(`En el sistema real esto factura ${plata(total(r))} en Dux (AFIP). ¿Seguir? (demo)`))break;r.pagado=true;guardar();verR(n);toast('Factura emitida en Dux');break}
-  case 'deposito':{const r=S.reservas.find(r=>r.nro==n);r.deposito=true;guardar();verR(n);toast('Depósito cobrado');break}
-  case 'cancelarR':{if(!confirm('¿Cancelar la reserva #'+n+'?'))break;const r=S.reservas.find(r=>r.nro==n);r.estado='canc';guardar();cerrar();toast('Reserva cancelada');break}
+  case 'verR':A=N=V=null;verR(n);break;
+  case 'verCont':verCont(n);break;
+  case 'cerrar':A=N=V=null;cerrar();break;
+  case 'firmar':case 'entregar':case 'devolver':{const r=res(n);r.estado={firmar:'conf',entregar:'entr',devolver:'dev'}[a];guardar();render();verR(n);toast('Reserva #'+n+': '+ER[r.estado][0]);break}
+  case 'cerrarRes':{if(!confirm('¿Cerrar la reserva #'+n+'? Queda como terminada.'))break;res(n).estado='cerr';guardar();cerrar();toast('Reserva cerrada');break}
+  case 'extender':{const r=res(n),f=$('#nuevoFin').value;if(!f||f<r.ini)return toast('Elegí una fecha válida');if(r.items.some(i=>libres(i.pid,r.ini,f,r.nro,r.log)<i.ctd))return toast('Esa prenda está reservada en esas fechas');r.fin=f;guardar();render();verR(n);toast('Fechas extendidas hasta el '+fL(f));break}
+  case 'agregarP':{const r=res(n),pid=$('#agP').value;if(!pid)return toast('Elegí un producto');if(libres(pid,r.ini,r.fin,r.nro,r.log)<1)return toast('Sin stock en esas fechas');const it=r.items.find(i=>i.pid===pid);it?it.ctd++:r.items.push({pid,ctd:1});guardar();render();verR(n);toast('Producto agregado');break}
+  case 'guardarNotas':{res(n).notas=$('#notasR').value;guardar();toast('Notas guardadas');break}
+  case 'cobrar':{const r=res(n),medio=$('#medioA').value;if(!confirm(`En el sistema real esto factura ${plata(total(r))} en Dux (AFIP). ¿Seguir? (demo)`))break;r.pagado=true;r.pagos.push({f:HOY,c:'Alquiler',m:total(r),medio,fact:factura()});guardar();render();verR(n);toast('Factura emitida en Dux');break}
+  case 'deposito':{const r=res(n);r.deposito=true;r.pagos.push({f:HOY,c:'Depósito',m:total(r),medio:$('#medioD').value,fact:''});guardar();render();verR(n);toast('Depósito cobrado');break}
+  case 'dano':{const r=res(n),m=+$('#danoM').value;if(!m)return toast('Poné el monto del daño');r.danos.push({c:$('#danoC').value||'Daño',m});guardar();verR(n);toast('Daño cargado');break}
+  case 'liquidar':{const r=res(n),dev=total(r)-danos(r);if(!confirm(`Se devuelve ${plata(dev)} del depósito${danos(r)?' (se descuentan '+plata(danos(r))+' de daños)':''}. ¿Seguir?`))break;r.liquidado=true;r.pagos.push({f:HOY,c:'Devolución de depósito',m:-dev,medio:r.pagos.find(p=>p.c==='Depósito')?.medio||'Efectivo',fact:''});guardar();render();verR(n);toast('Depósito liquidado');break}
+  case 'extra':{const r=res(n),d=Math.max(1,+$('#extraD').value||1);r.extra+=d;guardar();render();verR(n);toast(d+' día(s) extra bloqueados');break}
+  case 'ticket':{$('#imp').innerHTML=ticketHTML(res(n));window.print();break}
+  case 'waCont':toast('Se le mandó el contrato por WhatsApp para que lo firme');break;
+  case 'cancelarR':{if(!confirm('¿Cancelar la reserva #'+n+'?'))break;res(n).estado='canc';guardar();cerrar();toast('Reserva cancelada');break}
+  case 'expR':descargar('reservas.csv',[['#','Creada','Cliente','Teléfono','Productos','Inicio','Fin','Total','Estado'],...S.reservas.map(r=>[r.nro,r.cre,r.cliente,r.tel,r.items.map(i=>prod(i.pid).n+' x'+i.ctd).join(' + '),r.ini,r.fin,total(r),ER[r.estado][0]])]);break;
+  case 'expP':descargar('productos.csv',[['Nombre','Precio','Stock','Tipo','Días mín','Días máx'],...S.productos.map(p=>[p.n,p.precio,p.stock,p.tipo,p.min,p.max])]);break;
+  case 'expC':descargar('clientes.csv',[['Cliente','Teléfono','Email','Reservas','Compras','Total'],...clientes().map(c=>[c.n,c.tel,c.email,c.res,c.ven,c.gasto])]);break;
+  case 'expPg':descargar('pagos.csv',[['Fecha','Reserva','Cliente','Concepto','Medio','Monto','Factura'],...S.reservas.flatMap(r=>r.pagos.map(p=>[p.f,r.nro,r.cliente,p.c,p.medio,p.m,p.fact]))]);break;
+  case 'editP':editP(v);break;
+  case 'guardarP':{const nm=$('#pN').value.trim().toUpperCase(),pr=+$('#pPr').value;if(!nm||!pr)return toast('Poné nombre y precio');
+   const d={n:nm,precio:pr,stock:Math.max(0,+$('#pSt').value||0),tipo:$('#pTi').value,min:+$('#pMin').value||1,max:+$('#pMax').value||15};
+   if(v)Object.assign(prod(v),d);else S.productos.push({id:'p'+Date.now(),activo:true,market:true,...d});guardar();cerrar();toast('Producto guardado');break}
+  case 'borrarP':{if(S.reservas.some(r=>r.items.some(i=>i.pid===v)&&!['canc','cerr','dev'].includes(r.estado)))return toast('Tiene reservas activas: no se puede borrar');if(!confirm('¿Borrar '+prod(v).n+'?'))break;S.productos=S.productos.filter(p=>p.id!==v);guardar();render();toast('Producto borrado');break}
+  case 'verC':verC(v);break;
+  case 'bloquear':bloquear();break;
+  case 'guardarBloq':{const pid=$('#bP').value,desde=$('#bD').value,hasta=$('#bH').value;if(!desde||!hasta||hasta<desde)return toast('Revisá las fechas');S.bloqueos.push({pid,desde,hasta,ctd:prod(pid).stock,motivo:$('#bM').value||'Bloqueado'});guardar();cerrar();toast('Producto bloqueado');break}
   case 'nueva':nueva();break;
   case 'addItem':if(!N.pid)return toast('Elegí un producto');N.items.push({pid:N.pid,ctd:Math.max(1,+N.ctd||1)});N.pid='';N.ctd=1;renderNueva();break;
   case 'quitarItem':N.items.splice(+v,1);renderPrev();break;
+  case 'addCargo':{const c=$('#adC').value.trim(),m=+$('#adM').value;if(!c||!m)return toast('Poné concepto y monto');N.adic.push({c,m});$('#adC').value='';$('#adM').value='';renderPrev();break}
+  case 'quitarCargo':N.adic.splice(+v,1);renderPrev();break;
   case 'crearR':{
    if(!N.cliente.trim()||!N.ini||!N.fin||!N.items.length)return toast('Faltan las fechas, un producto o el cliente');
    if(N.fin<N.ini)return toast('La fecha fin es antes que la de inicio');
-   if(N.items.some(i=>libres(i.pid,N.ini,N.fin)<i.ctd))return toast('Hay un producto sin stock en esas fechas');
+   if(N.items.some(i=>libres(i.pid,N.ini,N.fin,null,N.log)<i.ctd))return toast('Hay un producto sin stock en esas fechas');
    const nro=S.sig.res++,med={manga:N.manga,cintura:N.cintura,largo:N.largo,otros:N.otros},ps=prendasDe(N.items,med);
-   const r={nro,cre:HOY,cliente:N.cliente.trim(),tel:N.tel,email:N.email,dni:N.dni,evento:N.evento,items:N.items,ini:N.ini,fin:N.fin,estado:'pend',pagado:false,deposito:false,med,arreglo:null,notas:N.notas,vendedor:N.vendedor};
+   const r={nro,cre:HOY,cliente:N.cliente.trim(),tel:N.tel,email:N.email,dni:N.dni,cuil:N.cuil,evento:N.evento,lugar:N.lugar,items:N.items,adic:N.adic,ini:N.ini,fin:N.fin,estado:'pend',pagado:false,deposito:false,liquidado:false,danos:[],extra:0,log:N.log,med,arreglo:null,notas:N.notas,vendedor:N.vendedor,pagos:[]};
    let ar=null;if(ps.length){ar=crearArreglo('Alquiler','#'+nro,r.cliente,r.tel,ps,r.ini);r.arreglo=ar.nro}
    S.reservas.push(r);guardar();N=null;render();
    if(ar){pompas(ar);toast(`Reserva #${nro} creada. Arreglo ${ar.nro} para ${sas(ar.sastre).n}, listo el ${fD(ar.entrega)}`)}else{$('#modal').innerHTML='';toast('Reserva #'+nro+' creada')}
    break}
-  case 'nuevoA':vista='ventas';render();toast('Los arreglos nuevos salen de una reserva con medidas o de una venta de Dux');break;
-  case 'verA':verA(n);break;
+  case 'verA':N=V=null;verA(n);break;
   case 'avanzar':{const x=S.arreglos.find(a=>a.nro===n),i=EA.findIndex(e=>e[0]===x.estado);x.estado=EA[i+1][0];anotar(x,'Pasó a '+EA[i+1][1]);
    if(x.estado==='local')anotar(x,'Lucía le avisó al cliente por WhatsApp');guardar();render();toast(`${x.cliente}: ${EA[i+1][1]}`+(x.estado==='local'?'. Lucía le avisa por WhatsApp.':''));break}
   case 'setE':A.estado=v;renderA();break;
@@ -531,16 +737,25 @@ document.addEventListener('click',e=>{
    const x=crearArreglo('Venta',V.v.nro,V.v.cliente,V.v.tel,ps,V.para);V.v.estado='hecha';V.v.arreglo=x.nro;V=null;guardar();render();pompas(x);toast(`Arreglo ${x.nro} para ${sas(x.sastre).n}, listo el ${fD(x.entrega)}`);break}
  }
 });
+const BUSCA={qR:v=>qR=v,qP:v=>qP=v,qA:v=>qA=v,qC:v=>qC=v,qPg:v=>qPg=v,qCal:v=>qCal=v};
 document.addEventListener('input',e=>{
  const t=e.target;
- if(t.id==='qR'||t.id==='qP'||t.id==='qA'){({qR:()=>qR=t.value,qP:()=>qP=t.value,qA:()=>qA=t.value})[t.id]();const p=t.selectionStart;render();const nt=$('#'+t.id);nt.focus();nt.setSelectionRange(p,p);return}
- if(t.dataset.n&&N){N[t.dataset.n]=t.value;if(t.dataset.n==='pid'||t.dataset.n==='ctd')return;renderPrev();return}
+ if(BUSCA[t.id]){BUSCA[t.id](t.value);const p=t.selectionStart;render();const nt=$('#'+t.id);nt.focus();nt.setSelectionRange(p,p);return}
+ if(t.dataset.n&&N){const k=t.dataset.n;N[k]=t.type==='checkbox'?t.checked:t.value;
+  if(k==='cliente'){const c=clientes().find(c=>norm(c.n)===norm(t.value));if(c){if(c.tel&&!N.tel){N.tel=c.tel;$('[data-n="tel"]').value=c.tel}if(c.email&&!N.email){N.email=c.email;$('[data-n="email"]').value=c.email}}}
+  if(k==='pid'||k==='ctd')return;renderPrev();return}
  if(t.dataset.vv&&V){V.para=t.value;if(t.value)renderV();return}
  if(t.dataset.x&&A){const k=t.dataset.x;A[k]=k==='bolsa'?t.value==='1':t.value;if(k!=='tel')renderA();return}
- if(t.dataset.cfg){const[tipo,id]=t.dataset.cfg.split(':'),val=Math.max(1,+t.value||1);if(tipo==='t')tar(id).min=val;else sas(id).h=val;guardar();return}
+ if(t.dataset.cfg){const[tipo,id]=t.dataset.cfg.split(':'),val=Math.max(tipo==='c'?0:1,+t.value||0);if(tipo==='t')tar(id).min=val||1;else if(tipo==='s')sas(id).h=val||1;else S.cfg[id]=val;guardar();return}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.n==='pid'&&N)N.pid=t.value});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){A=null;N=null;V=null;cerrar()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.n==='pid'&&N)N.pid=t.value;
+ if(t.dataset.n==='log'&&N){N.log=t.checked;renderPrev()}
+ if(t.dataset.sw){const[k,id]=t.dataset.sw.split(':');prod(id)[k]=t.checked;guardar();toast(t.checked?'Activado':'Desactivado')}
+ if(t.dataset.cal){const[y,m]=calMes.split('-');calMes=t.dataset.cal==='m'?y+'-'+p2(t.value):t.value+'-'+m;render()}
+ if(t.id==='impP'&&t.files[0]){t.files[0].text().then(txt=>{let k=0;txt.split(/\r?\n/).slice(1).forEach(l=>{const c=l.split(/[;,]/).map(x=>x.replace(/^"|"$/g,'').trim());if(c[0]&&+c[1]){S.productos.push({id:'p'+Date.now()+k,n:c[0].toUpperCase(),precio:+c[1],stock:+c[2]||1,tipo:c[3]||'ambo',min:1,max:15,activo:true,market:true});k++}});guardar();render();toast(k?`Se importaron ${k} productos`:'No se encontraron productos (formato: nombre;precio;stock)')})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){A=N=V=null;cerrar()}});
 render();
 </script>
 </body>
