@@ -78,7 +78,7 @@ tr.f:hover td{background:var(--claro)}
 .sub{color:var(--gris);font-size:12px}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
 .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;background:#F1F5F9;color:#334155;white-space:nowrap}
-.tag.rojo{background:#FEE2E2;color:#B91C1C}.tag.amar{background:#FEF3C7;color:#92400E}.tag.verde{background:#DCFCE7;color:#166534}.tag.azul{background:#DBEAFE;color:#1E40AF}
+.tag.rojo{background:#FEE2E2;color:#B91C1C}.tag.amar{background:#FEF3C7;color:#92400E}.tag.verde{background:#DCFCE7;color:#166534}.tag.azul{background:#DBEAFE;color:#1E40AF}.tag.lila{background:#EDE9FE;color:#5B21B6}
 .ojo{border:1px solid var(--borde);background:#fff;border-radius:8px;width:38px;height:38px;display:inline-grid;place-items:center;color:var(--marino);vertical-align:middle}
 .ojo:hover{background:var(--claro)}
 .ojo svg{width:18px;height:18px}
@@ -262,6 +262,7 @@ const EAk=Object.fromEntries(EA.map(e=>[e[0],e]));
 const SIG=['Mandar al taller','Marcar listo','Devolver al local','Lo retiró'];
 const MEDIOS=['Efectivo','Débito','Crédito','Transferencia','Mercado Pago'];
 const pillR=k=>`<span class="pill" style="background:${ER[k][1]}">${ER[k][0]}</span>`;
+const tagO=a=>a.origen==='Alquiler'?'<span class="tag azul">Alquiler</span>':'<span class="tag lila">Venta</span>';
 const pillA=k=>`<span class="pill" style="background:${EAk[k][2]}">${EAk[k][1]}</span>`;
 
 // ---------- datos de ejemplo (inventados) ----------
@@ -352,12 +353,11 @@ function descargar(nombre,filas){const csv=filas.map(f=>f.map(x=>'"'+String(x??'
 let modo='alquiler',vista='dash';
 let tabR='todas',qR='',qP='',qA='',qC='',qPg='',fSas='todos',abiertos={retirado:false},calMes=HOY.slice(0,7),qCal='',tabP='manual';
 const MENU={
- alquiler:[['General',[['dash','dash','Dashboard']]],['Gestión de alquileres',[['reservas','res','Reservas'],['productos','prod','Productos'],['clientes','cli','Clientes'],['calendario','cal','Calendario'],['pagos','pago','Pagos'],['contratos','doc','Contratos']]],['Taller',[['arreglos','arr','Arreglos de alquiler']]],['Configuración',[['tiempos','tie','Tiempos y logística']]]],
- ventas:[['General',[['dash','dash','Dashboard']]],['Ventas',[['ventas','ven','Ventas de Dux'],['clientes','cli','Clientes']]],['Taller',[['arreglos','arr','Arreglos de ventas']]],['Configuración',[['tiempos','tie','Tiempos y sastres']]]]};
-const origenModo=()=>modo==='alquiler'?'Alquiler':'Venta';
+ alquiler:[['General',[['dash','dash','Dashboard']]],['Gestión de alquileres',[['reservas','res','Reservas'],['productos','prod','Productos'],['clientes','cli','Clientes'],['calendario','cal','Calendario'],['pagos','pago','Pagos'],['contratos','doc','Contratos']]],['Taller',[['arreglos','arr','Arreglos']]],['Configuración',[['tiempos','tie','Tiempos y logística']]]],
+ ventas:[['General',[['dash','dash','Dashboard']]],['Ventas',[['ventas','ven','Ventas de Dux'],['clientes','cli','Clientes']]],['Taller',[['arreglos','arr','Arreglos']]],['Configuración',[['tiempos','tie','Tiempos y sastres']]]]};
 function renderMenu(){
  $('#modo').innerHTML=['alquiler','ventas'].map(m=>`<button class="${modo===m?'on':''}" data-a="modo" data-v="${m}">${m==='alquiler'?'Alquiler':'Ventas'}</button>`).join('');
- const badge={arreglos:S.arreglos.filter(a=>a.origen===origenModo()&&atrasado(a)).length,ventas:S.ventas.filter(v=>v.estado==='nueva').length,contratos:S.reservas.filter(r=>r.estado==='pend').length};
+ const badge={arreglos:S.arreglos.filter(atrasado).length,ventas:S.ventas.filter(v=>v.estado==='nueva').length,contratos:S.reservas.filter(r=>r.estado==='pend').length};
  $('#menu').innerHTML=MENU[modo].map(([g,its])=>`<div class="grp">${g}</div>`+its.map(([k,i,t])=>`<button class="it${vista===k?' on':''}" data-a="vista" data-v="${k}">${ic(i)}${t}${badge[k]?`<span class="n">${badge[k]}</span>`:''}</button>`).join('')).join('');
  $('#titulo').textContent=(modo==='alquiler'?'Alquiler · ':'Ventas · ')+MENU[modo].flatMap(g=>g[1]).find(x=>x[0]===vista)[2];
 }
@@ -465,19 +465,19 @@ function vContratos(){
 }
 
 function vArreglos(){
- const og=origenModo(),xs=S.arreglos.filter(a=>a.origen===og&&(fSas==='todos'||a.sastre===fSas)&&(!qA||norm(a.cliente+a.nro+a.ref).includes(norm(qA))));
+ const xs=S.arreglos.filter(a=>(fSas==='todos'||a.sastre===fSas)&&(!qA||norm(a.cliente+a.nro+a.ref).includes(norm(qA))));
  const cargas=S.sastres.map(s=>{const c=carga(s.id,HOY),cap=s.h*60;return `<div class="carga"><b>${esc(s.n)}</b><div class="sub"><span>Hoy: ${hm(c)} de ${s.h} h</span><span>${c>cap?'Se pasa':'Libre '+hm(cap-c)}</span></div><div class="barra"><i class="${c>cap?'lleno':''}" style="width:${Math.min(100,c/cap*100)}%"></i></div></div>`}).join('');
- return `<div class="panel"><div class="cab"><h1>${ic('arr')}Arreglos de ${modo==='alquiler'?'alquiler':'ventas'}</h1></div>
-  <p class="desc">${modo==='alquiler'?'Se crean solos cuando la reserva tiene medidas.':'Se crean desde las ventas de Dux que llevan arreglo.'} La fecha y el sastre se calculan con los tiempos de cada arreglo.</p>
-  <div class="sub" style="margin:-6px 0 8px">Carga de hoy del taller (alquiler y ventas juntos)</div><div class="cargas">${cargas}</div>
-  <div class="filtros"><input class="buscar" id="qA" placeholder="Buscar por cliente, número o ${modo==='alquiler'?'reserva':'factura'}…" value="${esc(qA)}" style="max-width:380px">
+ return `<div class="panel"><div class="cab"><h1>${ic('arr')}Arreglos del taller</h1></div>
+  <p class="desc">Una sola lista para el taller: los de alquiler se crean solos desde la reserva y los de venta desde Dux. La fecha y el sastre se calculan con los tiempos de cada arreglo.</p>
+  <div class="sub" style="margin:-6px 0 8px">Carga de hoy del taller (alquiler y venta juntos)</div><div class="cargas">${cargas}</div>
+  <div class="filtros"><input class="buscar" id="qA" placeholder="Buscar por cliente, número, reserva o factura…" value="${esc(qA)}" style="max-width:380px">
    <button class="chip${fSas==='todos'?' on':''}" data-a="fSas" data-v="todos">Todos</button>${S.sastres.map(s=>`<button class="chip${fSas===s.id?' on':''}" data-a="fSas" data-v="${s.id}">${esc(s.n)}</button>`).join('')}</div>
-  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>${modo==='alquiler'?'Reserva':'Factura'}</th><th>Sastre</th><th>Entrega</th><th>Tiempo</th><th></th><th>Acciones</th></tr>
+  <div class="tabla"><table><tr><th>Cliente</th><th>Qué hay que hacer</th><th>Origen</th><th>Sastre</th><th>Entrega</th><th>Tiempo</th><th></th><th>Acciones</th></tr>
   ${EA.map(([k],i)=>{const ys=xs.filter(a=>a.estado===k).sort((a,b)=>a.entrega<b.entrega?-1:1),open=abiertos[k]!==false;
    return `<tr class="grupo"><td colspan="8"><button data-a="grupo" data-v="${k}">${open?'▾':'▸'} ${pillA(k)} <span class="sub">${ys.length}</span></button></td></tr>`+(open?ys.map(a=>`<tr class="f" data-a="verA" data-n="${a.nro}">
-    <td><b>${esc(a.cliente)}</b><div class="sub">${a.nro}</div></td>
+    <td class="nw"><b>${esc(a.cliente)}</b><div class="sub">${a.nro}</div></td>
     <td>${a.prendas.map(p=>`<div class="sub" style="color:var(--texto)">${p.tareas.map(x=>esc(tar(x.id)?.n)+(x.med?' <b>'+esc(x.med)+'</b>':'')).join(' · ')}</div>`).join('')}</td>
-    <td class="sub">${esc(a.ref)}</td><td class="nw">${esc(sas(a.sastre).n)}</td>
+    <td class="nw">${tagO(a)}<div class="sub">${esc(a.ref)}</div></td><td class="nw">${esc(sas(a.sastre).n)}</td>
     <td class="nw">${atrasado(a)?`<span class="tag rojo">Atrasado · ${fD(a.entrega)}</span>`:a.entrega===HOY&&pendA(a)?'<span class="tag amar">Hoy</span>':fD(a.entrega)}</td>
     <td class="nw">${hm(minA(a))}</td><td>${a.bolsa?'<span class="tag">Dejó bolsa</span>':''}${a.estado==='local'?' <span class="tag verde">Cliente avisado</span>':''}</td>
     <td class="nw">${i<4?`<button class="sigbtn" data-a="avanzar" data-n="${a.nro}">${SIG[i]}</button> `:''}<button class="ojo" data-a="verA" data-n="${a.nro}" aria-label="Ver arreglo">${ic('ojo')}</button></td></tr>`).join(''):'')}).join('')}</table></div></div>`;
@@ -595,7 +595,7 @@ function verA(nro){A=JSON.parse(JSON.stringify(S.arreglos.find(a=>a.nro===nro)))
 function renderA(){
  const a=A;
  abrir(`<div class="modal g"><button class="x" data-a="cerrar" aria-label="Cerrar">✕</button>
-  <div class="mt"><h3>${esc(a.cliente)}</h3>${pillA(a.estado)}<span class="sub">${a.nro} · ${a.origen} ${esc(a.ref)}</span></div>
+  <div class="mt"><h3>${esc(a.cliente)}</h3>${pillA(a.estado)}${tagO(a)}<span class="sub">${a.nro} · ${esc(a.ref)}</span></div>
   <div class="estados">${EA.map(([k,t,c])=>`<button class="${a.estado===k?'on':''}" style="${a.estado===k?`background:${c};border-color:${c}`:''}" data-a="setE" data-v="${k}"><i style="background:${a.estado===k?'#fff':c}"></i>${t}</button>`).join('')}</div>
   ${a.estado==='local'?`<div class="aviso verde" style="margin:-4px 0 14px">Volvió al local. Lucía le avisa al cliente por WhatsApp que ya puede retirarlo. <button class="btn s verde" data-a="wa">${ic('wa')}Avisar de nuevo</button></div>`:''}
   <div class="campos"><label>Sastre<select class="in" data-x="sastre">${S.sastres.map(s=>`<option value="${s.id}"${a.sastre===s.id?' selected':''}>${esc(s.n)}</option>`).join('')}</select></label>
