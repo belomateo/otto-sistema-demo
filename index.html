@@ -112,6 +112,8 @@ tr.f:hover td{background:var(--claro)}
 .sec h4 .der{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .linea{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fila>.in{min-width:0;max-width:100%}
+.modal{overflow-x:hidden}
 .pagos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pago{border:1px solid var(--borde);border-radius:10px;padding:12px}
 .pago.ok{background:#F0FDF4;border-color:#BBF7D0}
@@ -187,7 +189,31 @@ tr.f:hover td{background:var(--claro)}
 .prev{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;background:#F1F5F9;padding:16px;border-radius:10px}
 .prev .pompa{background:#fff;padding:12px;border:1px solid var(--borde);page-break-after:auto}
 @media print{@page{size:80mm auto;margin:3mm}body *{visibility:hidden}#imp,#imp *{visibility:visible}#imp{display:block;position:absolute;left:0;top:0}}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.campos,.kv,.pagos,.metricas,.dos{grid-template-columns:1fr}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hamb{display:none;border:1px solid var(--borde);background:#fff;border-radius:8px;width:40px;height:40px;place-items:center;color:var(--marino);font-size:18px;flex:none}
+.velo{display:none}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:25;transform:translateX(-100%);transition:transform .2s cubic-bezier(.23,1,.32,1);box-shadow:0 10px 30px rgba(15,23,42,.25)}
+ body.menu-on aside{transform:none}
+ body.menu-on .velo{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:24}
+ .hamb{display:inline-grid}
+ .top{padding:0 12px;gap:10px;position:sticky;top:0;background:#fff;z-index:10}
+ .dux{font-size:0}.dux i{width:10px;height:10px}
+ main{padding:12px}
+ .panel{padding:16px;border-radius:12px}
+ .cab h1{font-size:20px}
+ .cab .der{margin-left:0;width:100%}
+ .buscar{min-width:0;width:100%}
+ .campos,.pagos,.dos,.g2{grid-template-columns:1fr}
+ .kv{gap:10px 14px}
+ .metricas{grid-template-columns:1fr 1fr}.met{padding:12px 14px}.met b{font-size:19px}.met svg{display:none}
+ .fondo{padding:0;place-items:end stretch}
+ .modal,.modal.g{width:100%;max-height:94vh;border-radius:14px 14px 0 0;padding:18px 16px}
+ .pies .btn{flex:1;justify-content:center}
+ .calbar .buscar{margin-left:0!important;max-width:none!important}
+ td{padding:11px 8px}
+}
 </style>
 </head>
 <body>
@@ -199,10 +225,11 @@ tr.f:hover td{background:var(--claro)}
   <div class="salir">Demo con datos de ejemplo · <a href="#" data-a="reiniciar" style="color:var(--azul)">reiniciar</a></div>
  </aside>
  <div>
-  <div class="top"><div><b id="titulo">Otto.Sistema</b><small>Otto Su Misura</small></div><div class="dux"><i></i>Dux conectado</div></div>
+  <div class="top"><button class="hamb" data-a="menuMob" aria-label="Abrir menú">☰</button><div><b id="titulo">Otto.Sistema</b><small>Otto Su Misura</small></div><div class="dux"><i></i>Dux conectado</div></div>
   <main id="main"></main>
  </div>
 </div>
+<div class="velo" data-a="menuMob"></div>
 <div id="modal"></div>
 <div id="imp"></div>
 <script>
@@ -403,7 +430,7 @@ function vReservas(){
 function vProductos(){
  const ps=S.productos.filter(p=>!qP||norm(p.n).includes(norm(qP)));
  return `<div class="panel"><div class="cab"><h1>${ic('prod')}Productos</h1></div><p class="desc">Gestioná tus productos manuales o sincronizá con Tiendanube</p>
-  <div class="modo" style="width:420px;margin:0 0 18px">${[['manual','Productos manuales'],['tn','Tiendanube']].map(([k,t])=>`<button class="${tabP===k?'on':''}" data-a="tabP" data-v="${k}">${t}</button>`).join('')}</div>
+  <div class="modo" style="max-width:420px;margin:0 0 18px">${[['manual','Productos manuales'],['tn','Tiendanube']].map(([k,t])=>`<button class="${tabP===k?'on':''}" data-a="tabP" data-v="${k}">${t}</button>`).join('')}</div>
   ${tabP==='tn'?`<div class="aviso gris">Tiendanube conectada. Los productos de la tienda online se traen solos cada hora y se suman al stock de alquiler. <button class="btn s" data-a="toast" data-v="Tiendanube sincronizada">${ic('ref')}Sincronizar ahora</button></div></div>`:`
   <div class="cab"><div><b style="font-size:20px;color:var(--marino)">Productos</b><div class="sub">${S.productos.length} productos · ${S.productos.filter(p=>p.activo).length} activos</div></div><div class="der">
    <button class="btn" data-a="expP">${ic('bajar')}Exportar Excel</button><label class="btn" style="cursor:pointer">${ic('subir')}Importar Excel<input type="file" accept=".csv,.txt" id="impP" hidden></label><button class="btn p" data-a="editP" data-v="">${ic('mas')}Nuevo producto</button></div></div>
@@ -496,7 +523,7 @@ function vVentas(){
 function vTiempos(){
  return `<div class="panel"><div class="cab"><h1>${ic('tie')}${modo==='alquiler'?'Tiempos y logística':'Tiempos y sastres'}</h1></div>
   <p class="desc">Se carga una sola vez. Con esto el sistema calcula solo cuánto tarda cada arreglo, a qué sastre mandarlo y para qué día.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div class="g2">
   <div><h3 class="t">Minutos por arreglo</h3><table>${S.tareas.map(t=>`<tr><td>${esc(t.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${t.min}" data-cfg="t:${t.id}" style="width:80px"> min</td></tr>`).join('')}</table></div>
   <div><h3 class="t">Horas por día de cada sastre</h3><table>${S.sastres.map(s=>`<tr><td>${esc(s.n)}</td><td style="width:140px"><input class="in" type="number" min="1" value="${s.h}" data-cfg="s:${s.id}" style="width:80px"> h</td></tr>`).join('')}</table>
    ${modo==='alquiler'?`<h3 class="t" style="margin-top:20px">Logística de alquiler</h3><table>
@@ -665,8 +692,9 @@ document.addEventListener('click',e=>{
  if(a==='fondo'){if(e.target===b){A=N=V=null;cerrar()}return}
  e.preventDefault();e.stopPropagation();
  switch(a){
+  case 'menuMob':document.body.classList.toggle('menu-on');break;
   case 'modo':modo=v;vista='dash';fSas='todos';qA='';render();break;
-  case 'vista':vista=v;render();break;
+  case 'vista':document.body.classList.remove('menu-on');vista=v;render();break;
   case 'reiniciar':if(confirm('¿Volver a los datos de ejemplo?')){S=semilla();guardar();render()}break;
   case 'toast':toast(v);break;
   case 'tabR':tabR=v;render();break;
